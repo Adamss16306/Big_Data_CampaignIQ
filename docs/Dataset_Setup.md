@@ -76,4 +76,21 @@ sbt "runMain DatasetCleaner"
 
 Detailed documentation: [A02 Cleaning Report](A02_Cleaning_Report.md).
 
+### A03 — Shared Dataset Sampling
+
+```bash
+sbt "runMain DatasetSampler"
+```
+
+Output: `dataset/criteo_sample.tsv`
+
+The generated sample contains 10,000 clean real records
+and all 22 original columns.
+
+Team members can use the shared sample directly without
+downloading the full dataset or rerunning the sampler.
+
+Detailed documentation:
+[A03 Sampling Report](A03_Sampling_Report.md).
+
 Both modules preserve the original dataset without modifying it.
