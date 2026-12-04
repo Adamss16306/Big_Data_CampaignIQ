@@ -111,3 +111,10 @@ directly for development and integration testing.
 
 Detailed documentation:
 [A04 Event Transformation Report](A04_Event_Transformation_Report.md).
+
+## Infrastructure Setup
+
+For Kafka and MongoDB configuration and setup instructions, see:
+
+- [A05 - Docker Setup](A05_Docker_Setup_Report.md)
+- [A06 - Kafka Topic Setup](A06_Kafka_Topic_Report.md)
