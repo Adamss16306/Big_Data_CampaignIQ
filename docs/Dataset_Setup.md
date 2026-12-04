@@ -94,3 +94,20 @@ Detailed documentation:
 [A03 Sampling Report](A03_Sampling_Report.md).
 
 Both modules preserve the original dataset without modifying it.
+### A04 — Event Transformation
+
+```bash
+sbt "runMain EventTransformer"
+```
+
+Default input: `dataset/criteo_sample.tsv`
+
+Output: `dataset/campaign_events.jsonl`
+
+The shared sample generates 14,132 JSON events.
+
+Team members can use the generated JSON Lines file
+directly for development and integration testing.
+
+Detailed documentation:
+[A04 Event Transformation Report](A04_Event_Transformation_Report.md).
