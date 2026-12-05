@@ -1,0 +1,5 @@
+package KafkaEventValidator
+
+object scala {
+
+}
