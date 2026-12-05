@@ -30,6 +30,24 @@ object KafkaEventProducer {
 
     require(maxEvents > 0, "KAFKA_MAX_EVENTS must be positive")
 
+    /* Load replay configuration */
+
+    val replayEnabled = sys.env.getOrElse(
+      "KAFKA_REPLAY_ENABLED", "false"
+    ).toBoolean
+
+    val eventsPerSecond = sys.env.getOrElse(
+      "KAFKA_EVENTS_PER_SECOND", "50"
+    ).toInt
+
+    require(
+      eventsPerSecond > 0,
+      "KAFKA_EVENTS_PER_SECOND must be positive"
+    )
+
+    val replayIntervalNanos =
+      1000000000L / eventsPerSecond
+
     /* Create Kafka producer */
 
     val producer = createProducer(bootstrapServers)
@@ -44,17 +62,42 @@ object KafkaEventProducer {
     println(s"Input file: $inputPath")
     println(s"Bootstrap servers: $bootstrapServers")
     println(s"Topic: $topic")
+    println(s"Replay enabled: $replayEnabled")
+
+    if (replayEnabled) {
+      println(s"Target rate: $eventsPerSecond events/sec")
+    }
 
     try {
 
       /* Read and publish JSON events */
 
       Using.resource(Source.fromFile(inputPath, "UTF-8")) { source =>
+        /* Initialize replay timing */
 
+        var nextSendTime = System.nanoTime()
         source.getLines()
           .filter(_.trim.nonEmpty)
           .take(maxEvents)
           .foreach { event =>
+            /* Control event publishing rate */
+
+            if (replayEnabled) {
+
+              var remainingNanos =
+                nextSendTime - System.nanoTime()
+
+              while (remainingNanos > 0) {
+
+                java.util.concurrent.locks.LockSupport
+                  .parkNanos(remainingNanos)
+
+                remainingNanos =
+                  nextSendTime - System.nanoTime()
+              }
+
+              nextSendTime += replayIntervalNanos
+            }
 
             val record = new ProducerRecord[String, String](
               topic,
