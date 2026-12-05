@@ -1,0 +1,56 @@
+
+name: campaigniq-ir
+
+services:
+
+  # Elasticsearch search engine
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    container_name: campaigniq-elasticsearch
+
+    ports:
+      - "127.0.0.1:9200:9200"
+
+    environment:
+      - discovery.type=single-node
+      - cluster.name=campaigniq-ir
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+
+    mem_limit: 2g
+
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+    restart: unless-stopped
+
+  # Kibana search and visualization interface
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.0
+    container_name: campaigniq-kibana
+
+    ports:
+      - "127.0.0.1:5601:5601"
+
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - NODE_OPTIONS=--max-old-space-size=1024
+
+    mem_limit: 1536m
+
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+# Persistent Elasticsearch storage
+volumes:
+  elasticsearch_data:
