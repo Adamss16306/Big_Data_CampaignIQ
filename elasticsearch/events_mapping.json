@@ -1,0 +1,47 @@
+
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "1s"
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "event_id": {
+        "type": "keyword"
+      },
+      "event_type": {
+        "type": "keyword"
+      },
+      "event_time_seconds": {
+        "type": "long"
+      },
+      "event_time": {
+        "type": "date",
+        "format": "strict_date_optional_time"
+      },
+      "time_source": {
+        "type": "keyword"
+      },
+      "uid": {
+        "type": "keyword"
+      },
+      "campaign": {
+        "type": "keyword"
+      },
+      "cost": {
+        "type": "double"
+      },
+      "cpo": {
+        "type": "double"
+      },
+      "conversion_id": {
+        "type": "keyword"
+      },
+      "attribution": {
+        "type": "integer"
+      }
+    }
+  }
+}
