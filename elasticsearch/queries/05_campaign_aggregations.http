@@ -1,0 +1,126 @@
+### Top campaigns
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "campaigns": {
+      "terms": {
+        "field": "campaign",
+        "size": 10
+      }
+    }
+  }
+}
+
+### Event types
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "event_types": {
+      "terms": {
+        "field": "event_type",
+        "size": 3
+      }
+    }
+  }
+}
+
+### Campaign metrics
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "campaign_performance": {
+      "terms": {
+        "field": "campaign",
+        "size": 5
+      },
+      "aggs": {
+        "impressions": {
+          "filter": {
+            "term": {
+              "event_type": "impression"
+            }
+          }
+        },
+        "clicks": {
+          "filter": {
+            "term": {
+              "event_type": "click"
+            }
+          }
+        },
+        "conversions": {
+          "filter": {
+            "term": {
+              "event_type": "conversion"
+            }
+          }
+        },
+        "total_cost": {
+          "sum": {
+            "field": "cost"
+          }
+        },
+        "average_cpo": {
+          "avg": {
+            "field": "cpo"
+          }
+        }
+      }
+    }
+  }
+}
+
+### Cost statistics
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "cost": {
+      "stats": {
+        "field": "cost"
+      }
+    },
+    "cpo": {
+      "stats": {
+        "field": "cpo"
+      }
+    }
+  }
+}
+
+### Attribution
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "attribution": {
+      "terms": {
+        "field": "attribution",
+        "size": 2
+      }
+    }
+  },
+  "query": {
+    "term": {
+      "event_type": "conversion"
+    }
+  }
+}

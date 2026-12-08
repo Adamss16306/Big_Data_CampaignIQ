@@ -1,0 +1,162 @@
+### Campaign impressions
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 3,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "campaign": "27118781"
+          }
+        },
+        {
+          "term": {
+            "event_type": "impression"
+          }
+        }
+      ]
+    }
+  }
+}
+
+### First day costly impressions
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 3,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event_type": "impression"
+          }
+        },
+        {
+          "range": {
+            "cost": {
+              "gte": 0.001
+            }
+          }
+        },
+        {
+          "range": {
+            "event_time_seconds": {
+              "gte": 0,
+              "lt": 86400
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+
+### Either campaign
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 3,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "term": {
+            "campaign": "27118781"
+          }
+        },
+        {
+          "term": {
+            "campaign": "3858764"
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}
+
+### Exclude impressions
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 3,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "must_not": [
+        {
+          "term": {
+            "event_type": "impression"
+          }
+        }
+      ]
+    }
+  }
+}
+
+### Attributed conversions
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 3,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event_type": "conversion"
+          }
+        },
+        {
+          "term": {
+            "attribution": 1
+          }
+        },
+        {
+          "range": {
+            "cpo": {
+              "gte": 0.1
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+
+### Contradictory types
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 3,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event_type": "click"
+          }
+        },
+        {
+          "term": {
+            "event_type": "conversion"
+          }
+        }
+      ]
+    }
+  }
+}

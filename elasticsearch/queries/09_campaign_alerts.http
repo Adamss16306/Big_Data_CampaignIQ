@@ -1,0 +1,155 @@
+### High clicks low CVR
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "campaign_alerts": {
+      "terms": {
+        "field": "campaign",
+        "size": 1000
+      },
+      "aggs": {
+        "impressions": {
+          "filter": {
+            "term": {
+              "event_type": "impression"
+            }
+          }
+        },
+        "clicks": {
+          "filter": {
+            "term": {
+              "event_type": "click"
+            }
+          }
+        },
+        "conversions": {
+          "filter": {
+            "term": {
+              "event_type": "conversion"
+            }
+          }
+        },
+        "cvr": {
+          "bucket_script": {
+            "buckets_path": {
+              "n": "conversions>_count",
+              "d": "clicks>_count"
+            },
+            "script": "params.d > 0 ? params.n * 100.0 / params.d : null"
+          }
+        },
+        "alert_filter": {
+          "bucket_selector": {
+            "buckets_path": {
+              "c": "clicks>_count",
+              "v": "conversions>_count"
+            },
+            "script": "params.c >= 20 && params.v * 100.0 / params.c < 10"
+          }
+        }
+      }
+    }
+  }
+}
+
+### Low CTR
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "low_ctr_campaigns": {
+      "terms": {
+        "field": "campaign",
+        "size": 1000
+      },
+      "aggs": {
+        "impressions": {
+          "filter": {
+            "term": {
+              "event_type": "impression"
+            }
+          }
+        },
+        "clicks": {
+          "filter": {
+            "term": {
+              "event_type": "click"
+            }
+          }
+        },
+        "ctr": {
+          "bucket_script": {
+            "buckets_path": {
+              "n": "clicks>_count",
+              "d": "impressions>_count"
+            },
+            "script": "params.d > 0 ? params.n * 100.0 / params.d : null"
+          }
+        },
+        "alert_filter": {
+          "bucket_selector": {
+            "buckets_path": {
+              "i": "impressions>_count",
+              "c": "clicks>_count"
+            },
+            "script": "params.i >= 50 && params.c * 100.0 / params.i < 25"
+          }
+        }
+      }
+    }
+  }
+}
+
+### Clicks without conversions
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "zero_conversion_campaigns": {
+      "terms": {
+        "field": "campaign",
+        "size": 1000
+      },
+      "aggs": {
+        "clicks": {
+          "filter": {
+            "term": {
+              "event_type": "click"
+            }
+          }
+        },
+        "conversions": {
+          "filter": {
+            "term": {
+              "event_type": "conversion"
+            }
+          }
+        },
+        "total_cost": {
+          "sum": {
+            "field": "cost"
+          }
+        },
+        "alert_filter": {
+          "bucket_selector": {
+            "buckets_path": {
+              "c": "clicks>_count",
+              "v": "conversions>_count"
+            },
+            "script": "params.c >= 10 && params.v == 0"
+          }
+        }
+      }
+    }
+  }
+}

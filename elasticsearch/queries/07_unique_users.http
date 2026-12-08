@@ -1,0 +1,141 @@
+### Default unique users
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "unique_users": {
+      "cardinality": {
+        "field": "uid"
+      }
+    }
+  }
+}
+
+### Precision comparison
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "precision_100": {
+      "cardinality": {
+        "field": "uid",
+        "precision_threshold": 100
+      }
+    },
+    "precision_1000": {
+      "cardinality": {
+        "field": "uid",
+        "precision_threshold": 1000
+      }
+    },
+    "precision_3000": {
+      "cardinality": {
+        "field": "uid",
+        "precision_threshold": 3000
+      }
+    },
+    "precision_10000": {
+      "cardinality": {
+        "field": "uid",
+        "precision_threshold": 10000
+      }
+    },
+    "precision_40000": {
+      "cardinality": {
+        "field": "uid",
+        "precision_threshold": 40000
+      }
+    }
+  }
+}
+
+### Exact count for sample only
+GET http://localhost:9200/campaigniq-events/_search?filter_path=took,timed_out,_shards,aggregations.all_users.sum_other_doc_count,aggregations.all_users.doc_count_error_upper_bound,aggregations.exact_unique_users
+Content-Type: application/json
+
+{
+  "size": 0,
+  "aggs": {
+    "all_users": {
+      "terms": {
+        "field": "uid",
+        "size": 15000
+      }
+    },
+    "exact_unique_users": {
+      "stats_bucket": {
+        "buckets_path": "all_users>_count"
+      }
+    }
+  }
+}
+
+### Campaign reach
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "campaign_users": {
+      "terms": {
+        "field": "campaign",
+        "size": 5
+      },
+      "aggs": {
+        "unique_users": {
+          "cardinality": {
+            "field": "uid",
+            "precision_threshold": 3000
+          }
+        },
+        "unique_impression_users": {
+          "filter": {
+            "term": {
+              "event_type": "impression"
+            }
+          },
+          "aggs": {
+            "users": {
+              "cardinality": {
+                "field": "uid"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+### Users by event type
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 0,
+  "track_total_hits": true,
+  "aggs": {
+    "users_by_event_type": {
+      "terms": {
+        "field": "event_type",
+        "size": 3
+      },
+      "aggs": {
+        "unique_users": {
+          "cardinality": {
+            "field": "uid",
+            "precision_threshold": 10000
+          }
+        }
+      }
+    }
+  }
+}

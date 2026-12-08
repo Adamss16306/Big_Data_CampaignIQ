@@ -1,0 +1,116 @@
+### Latest events
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 5,
+  "track_total_hits": true,
+  "query": {
+    "match_all": {}
+  },
+  "sort": [
+    {
+      "event_time": "desc"
+    },
+    {
+      "event_id": "asc"
+    }
+  ]
+}
+
+### Highest cost
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 5,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event_type": "impression"
+          }
+        }
+      ]
+    }
+  },
+  "sort": [
+    {
+      "cost": "desc"
+    },
+    {
+      "event_id": "asc"
+    }
+  ]
+}
+
+### Page offset 0
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 5,
+  "track_total_hits": true,
+  "query": {
+    "term": {
+      "campaign": "27118781"
+    }
+  },
+  "from": 0,
+  "sort": [
+    {
+      "event_time": "asc"
+    },
+    {
+      "event_id": "asc"
+    }
+  ]
+}
+
+### Page offset 5
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 5,
+  "track_total_hits": true,
+  "query": {
+    "term": {
+      "campaign": "27118781"
+    }
+  },
+  "from": 5,
+  "sort": [
+    {
+      "event_time": "asc"
+    },
+    {
+      "event_id": "asc"
+    }
+  ]
+}
+
+### Page offset 55
+GET http://localhost:9200/campaigniq-events/_search
+Content-Type: application/json
+
+{
+  "size": 5,
+  "track_total_hits": true,
+  "query": {
+    "term": {
+      "campaign": "27118781"
+    }
+  },
+  "from": 55,
+  "sort": [
+    {
+      "event_time": "asc"
+    },
+    {
+      "event_id": "asc"
+    }
+  ]
+}
