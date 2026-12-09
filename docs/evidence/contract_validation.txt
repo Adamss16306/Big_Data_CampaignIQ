@@ -1,0 +1,3 @@
+PASS: real-data null rates, delayed conversion suppression, stable IDs, duplicate rejection, real-window streaming adapter retries and alert replacement.
+MongoDB test server: 8.2.9; isolated local database campaigniq_c_cards.
+Full live Kafka/streaming integration remains pending (C07).
