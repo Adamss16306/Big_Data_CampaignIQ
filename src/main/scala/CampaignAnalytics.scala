@@ -5,7 +5,7 @@ import org.apache.spark.sql.types._
 import java.nio.file.{Files, Paths}
 import java.security.MessageDigest
 
-/** Shared contract for historical analysis and the streaming Mongo sink. Rates are fractions. */
+/** Historical analysis of the shared Criteo events. Rates are fractions. */
 object CampaignAnalytics {
   val eventSchema: StructType = StructType(Seq(
     StructField("event_id", StringType), StructField("event_type", StringType),
@@ -75,7 +75,7 @@ object CampaignAnalytics {
         dense_rank().over(Window.orderBy(col("observed_cvr_proxy").desc_nulls_last))))
   }
 
-  /** Batch reference for Shahd's 300-second event-time aggregation; never labelled live. */
+  /** Historical campaign totals in 300-second event-time intervals. */
   def windows(events: DataFrame): DataFrame = {
     val timed = events.withColumn("window_start_seconds", floor(col("event_time_seconds") / 300).cast("long") * 300)
     withRates(timed.groupBy("campaign", "window_start_seconds").agg(
@@ -107,7 +107,6 @@ object HistoricalAnalysis {
         .withColumn("source", lit("batch_reference"))
       CampaignAnalytics.writeJson(history.orderBy("campaign"), s"$output/historical_metrics")
       CampaignAnalytics.writeJson(windows, s"$output/window_metrics")
-      CampaignAnalytics.writeJson(AlertRules.evaluate(history, cutoff, AlertConfig.fromEnv()), s"$output/alerts")
       history.orderBy(col("impressions").desc, col("campaign")).show(20, false)
       println(s"dataset_id=$datasetId; outputs=$output; event_time_cutoff=$cutoff")
       events.unpersist(); history.unpersist()

@@ -1,0 +1,5 @@
+PASS historical_metrics: 637 real batch documents match after two imports
+PASS window_metrics: 10414 real batch documents match after two imports
+PASS benchmark_counts: 637 real batch documents match after two imports
+PASS benchmark_trials: 6 real batch documents match after two imports
+PASS C06: real batch storage, indexes and empty future-feature collections

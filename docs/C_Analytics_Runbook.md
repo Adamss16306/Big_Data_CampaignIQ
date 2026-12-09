@@ -1,129 +1,71 @@
-# Tasbeeh — C01–C10 analytics
+# Tasbeeh — C01–C06
 
-Implementation lives on `Tasbeeh`, based on Adam's ingestion commit `91428df`. `main` and `develop` are unchanged. This work covers C cards only.
+This branch contains C01–C06 only, built on Adam's existing ingestion commit `91428df` and shared real sample. The C07 streaming adapter, C08 alert engine, C09 dashboard and C10 feature-specific validation have been removed from the current branch contents. Earlier commits remain in Git history.
 
-## Card coverage
+| Card | Implementation |
+|---|---|
+| C01 | Spark SQL historical analysis of the real shared event file |
+| C02 | Campaign counts, cost, CTR, observed CVR proxy and rankings; historical five-minute summaries |
+| C03 | Exact distinct impression users per campaign and historical window |
+| C04 | Spark HyperLogLog++ comparison against exact counting on the same input |
+| C05 | Alternating repeated trials with wall time, process CPU, GC time and JVM heap snapshots |
+| C06 | MongoDB collection/key validators and indexes; import real batch results using the Java driver |
 
-| Card | Implementation | Validation / remaining work |
-|---|---|---|
-| C01 | `HistoricalAnalysis`: Spark SQL over the shared real event file | Every campaign reconciled against an independent Python oracle and source TSV totals |
-| C02 | Event counts, cost, CTR, observed CVR proxy, dense campaign rankings | Counts, costs, null denominators and ranks checked for all 637 campaigns |
-| C03 | Exact distinct impression users per campaign | Independent Python sets agree for every campaign and window |
-| C04 | Spark HyperLogLog++ (`approx_count_distinct`) versus exact counting | Same cached impression rows, campaign groups and partitions |
-| C05 | Alternating repeated trials after both algorithms warm up | Wall time, process CPU time, GC time and JVM heap snapshots recorded; see evidence |
-| C06 | MongoDB collections, extensible key validators, compound unique and query indexes | Real historical, window, alert and benchmark results stored and read back |
-| C07 | `MongoStorage.writeStreamingBatch` foreachBatch adapter; stable SHA-256 identities and replacement upserts | Real window aggregates written twice without duplication. **Pending live hookup with Shahd's streaming producer**, which is absent from `origin/Shahd` at inspection time |
-| C08 | Configurable CTR, low observed CVR and zero-conversion alerts | Threshold evaluations independently checked; grace suppression and active-to-inactive replacement tested |
-| C09 | Streamlit historical metrics, campaign/dataset filters, rankings/charts, windows, alerts, benchmark tables, CSV download | AppTest checks real export and MongoDB data; explicit missing-data/streaming states |
-| C10 | Independent analytics reconciliation, real MongoDB storage/retry checks, dashboard regression checks | Passes for Tasbeeh's modules. Full Kafka-to-streaming integration belongs to the shared integration work and remains unverified |
+## Run C01–C05
 
-## Run
-
-Use Java 21, sbt 1.11.7, Scala 2.13.16 and Spark 4.0.1. Mongo Spark connector is pinned to 11.0.0 (Spark 4 / Scala 2.13). Python dashboard was tested with Python 3.13; use the lock file to reproduce its environment.
-
-Run from the repository root. No original full dataset download is required:
+Use Java 21, sbt 1.11.7, Scala 2.13.16 and Spark 4.0.1. Run from the repository root:
 
 ```sh
 sbt compile
 sbt "runMain HistoricalAnalysis"
 sbt "runMain DistinctBenchmark"
 python3 scripts/validate_analytics.py
-
-python3 -m venv .venv
-.venv/bin/python -m pip install -r dashboard/requirements.lock.txt
-.venv/bin/python -m streamlit run dashboard/app.py
 ```
 
-Historical and benchmark commands accept optional input event path and output directory. Benchmark also accepts repeats (default 3, minimum 2) and RSD (default 0.05, supported range 0.01–0.3):
+No full dataset download is required. Input defaults to `dataset/campaign_events.jsonl` (14,132 real events). Commands accept an optional input path and output directory. Benchmark additionally accepts repeats (default 3, minimum 2) and RSD (default 0.05, supported 0.01–0.3):
 
 ```sh
 sbt "runMain DistinctBenchmark dataset/campaign_events.jsonl analytics-output 5 0.05"
 ```
 
-The output directories are `historical_metrics`, `window_metrics`, `alerts`, `benchmark_counts` and `benchmark_trials` under `analytics-output/`. Spark produces JSON part files. Reruns replace those local export directories. They are ignored by Git. The SHA-256 of the exact event file is stored as `dataset_id` in every result.
+Outputs under `analytics-output/`: `historical_metrics`, `window_metrics`, `benchmark_counts`, `benchmark_trials`. Each contains Spark JSON part files. Reruns replace these local directories. No alert output is generated. SHA-256 of the event file identifies the dataset.
 
-For MongoDB, start the existing shared Compose service (requires Docker):
+## Definitions and measured evidence
+
+Impressions and clicks come from the canonical generated events. Conversions are the 517 deduplicated conversion events, not the 518 repeated conversion flags in source rows. Adam's conversion identity and campaign selection are preserved. CTR is clicks/impressions; observed CVR proxy is conversion events/clicks. Rates are fractions and undefined denominators are null. Delayed conversion events remain at their recorded times, so CVR is an observed event ratio rather than a cohort conversion rate. Cost is a relative Criteo indicator, not currency. Unique counts include impression users only and cannot be added across campaigns or windows to obtain a global audience.
+
+Historical windows use `[start, end)` intervals of 300 relative event-time seconds. They are labelled `batch_reference`. No live streaming producer, sink or checkpoint integration is implemented here. Epoch-derived 1970 dates are relative dataset times, not actual advertising calendar dates.
+
+The independent Python check verifies source TSV event counts and all 637 campaign and 10,414 window aggregates, exact users, rates, rankings and benchmark provenance. See `docs/evidence/analytics_validation.json` and raw `benchmark_trials.json`.
+
+Measured run: 10,000 impressions, 3,615 clicks, 517 conversions. HLL mean relative error 0.8549%; maximum 25% on a small campaign. Median exact runtime 84.963 ms versus HLL 88.196 ms: no speedup on this development sample. Both algorithms use the same cached impression projection, grouping and partitions, with warmups and three alternating trials. RSD is statistical, not a per-campaign bound. Heap values are JVM-wide post-query snapshots, not isolated algorithm peak memory. This sample does not establish full-scale performance.
+
+## C06 — MongoDB collection design and real batch import
+
+The existing Compose service publishes MongoDB on localhost:27018. The Java driver is pinned to 5.1.4. The Spark-MongoDB connector is not included.
 
 ```sh
 docker compose up -d mongodb
 sbt "runMain StoreAnalytics"
 ```
 
-Defaults: `MONGO_URI=mongodb://localhost:27018`, `MONGO_DATABASE=campaigniq`. Set those environment variables for a different server. `StoreAnalytics` creates collections/indexes and upserts real Spark results. It does not drop collections. Run twice to verify idempotence. Select **MongoDB** in the dashboard and press **Refresh data** for new writes. The dashboard reads at most 100,000 documents per collection and reports an error instead of silently truncating data.
+Defaults: `MONGO_URI=mongodb://localhost:27018`, `MONGO_DATABASE=campaigniq`. Override these environment variables for another server. `StoreAnalytics [output-directory]` creates collections/indexes and imports completed batch JSON. Reimport replaces matching logical documents without dropping collections.
 
-## Metric definitions
+| Collection | Unique logical key | Current contents |
+|---|---|---|
+| historical_metrics | dataset_id, source, campaign | Real batch campaign metrics |
+| window_metrics | dataset_id, source, campaign, window_start_seconds, window_end_seconds | Real historical window metrics |
+| benchmark_counts | dataset_id, run_id, campaign | Real exact/HLL comparison |
+| benchmark_trials | dataset_id, run_id, algorithm, trial | Real timing/resource trials |
+| streaming_metrics | dataset_id, source, campaign, window_start_seconds, window_end_seconds | Schema/index design only, as required by C06 |
+| alerts | dataset_id, source, campaign, rule | Schema/index design only, as required by C06 |
 
-- One impression per original sample row; clicks are the generated click events.
-- Conversions are the 517 deduplicated conversion events, rather than 518 repeated source-row conversion flags. Conversion identity and campaign selection reuse Adam's event transformation.
-- `ctr = clicks / impressions`; `observed_cvr_proxy = conversions / clicks`. Both are fractions, undefined denominators produce JSON null. Costs are relative Criteo indicators, not currency.
-- Distinct users include impression users only. Per-campaign audiences must not be added to claim a global unique audience.
-- Windows are `[start, end)` in 300-second relative event-time intervals. Conversion events stay at their recorded timestamps, even after the last impression. Same-window CVR is an observed event ratio, not cohort conversion attribution.
-- Exported `window_metrics` are labelled `source=batch_reference`. They are never presented as live streaming results. The 1970 UTC dates reflect relative dataset seconds mapped to a fixed epoch, not actual advertising calendar dates.
+Key fields are required and typed by MongoDB validators. Unique compound indexes prevent duplicate logical records; additional indexes support campaign, window and active-alert lookups. MongoDB manages `_id`; repeated imports match by the unique logical key and preserve existing document identities. Batch import is restricted to the four completed historical/benchmark export collections. There is no Spark foreachBatch callback, alert evaluation or dashboard.
 
-## Alerts
-
-Defaults follow the numeric thresholds in Adam-IR's search/analytics queries: low CTR below 25% with at least 50 impressions; low observed CVR below 10% with at least 20 clicks; zero conversions with at least 10 clicks. They are configurable through:
-
-| Variable | Default |
-|---|---:|
-| `ALERT_MIN_IMPRESSIONS` | 50 |
-| `ALERT_MIN_CTR` | 0.25 |
-| `ALERT_MIN_CLICKS` | 20 |
-| `ALERT_MIN_CVR` | 0.10 |
-| `ALERT_ZERO_CONVERSION_CLICKS` | 10 |
-| `ALERT_CONVERSION_GRACE_SECONDS` | 604800 |
-
-The seven-day grace is a configurable conservative default, not a proven conversion-delay cutoff. CVR and zero-conversion rules wait until the observed dataset event-time cutoff is at least that far beyond the campaign's last impression. They do not use the computer's current date. This reduces premature alerts but cannot establish conversion attribution or guarantee complete observation. Inactive evaluations are also upserted so a formerly active alert can clear after rerunning analysis.
-
-Current alert output covers historical campaign aggregates. Streaming conversion alerts require an agreed event-time observation cutoff and campaign attribution policy; the adapter does not invent either.
-
-## MongoDB contract and Shahd handoff (C07)
-
-Collections:
-
-| Collection | Unique logical key |
-|---|---|
-| historical_metrics | dataset_id, source, campaign |
-| window_metrics / streaming_metrics | dataset_id, source, campaign, window_start_seconds, window_end_seconds |
-| alerts | dataset_id, source, campaign, rule |
-| benchmark_counts | dataset_id, run_id, campaign |
-| benchmark_trials | dataset_id, run_id, algorithm, trial |
-
-`_id` is SHA-256 of the JSON-encoded key struct. Duplicate/null keys are rejected before writing; unique compound indexes enforce the same contract. Writes replace the complete aggregate and upsert new keys, so retrying the same batch is safe. There is no increment-on-retry behavior. Dataset IDs must remain stable across checkpoint recovery. Benchmark runs retain separate run IDs.
-
-Shahd should pass **one complete aggregate per campaign/window**, not raw events or deltas. Required columns are `campaign`, `window_start_seconds`, `window_end_seconds`, `impressions`, `clicks`, `conversions`, `unique_impression_users`, `total_cost`, `ctr`, `observed_cvr_proxy`. Include an extra `unique_users_method` field (`exact` or `hll`) when streaming uses approximation. Seconds must be integral; campaign is a string. An HLL user count is a window estimate, and estimates must not be summed across windows as unique users.
-
-```scala
-val config = MongoConfig()
-MongoStorage.initialize(config) // once on the driver
-// aggregatedStream is supplied by Shahd; normalize its nested window to the above fields.
-val query = aggregatedStream.writeStream
-  .outputMode("update")
-  .option("checkpointLocation", checkpointPath)
-  .foreachBatch { (batch: org.apache.spark.sql.DataFrame, batchId: Long) =>
-    MongoStorage.writeStreamingBatch(batch, stableDatasetId, config)
-  }.start()
-query.awaitTermination()
-```
-
-The adapter has been tested with the real 10,414-window batch reference and MongoDB. This is not a claim that the Kafka source, event-time watermark, streaming state recovery or Shahd's code has been tested. `origin/Shahd` was still the initial `.gitignore` branch at inspection. Keep C07 open until that live hookup is verified. Do not merge into main as part of this work.
-
-## Validation and measured evidence
+C06 regression checks use real JSON exports and an isolated MongoDB database, import twice, compare every document and check indexes plus empty future-feature collections:
 
 ```sh
-python3 scripts/validate_analytics.py
-.venv/bin/python scripts/test_dashboard.py
-sbt "Test / runMain AnalyticsChecks"
-# Optional integration checks against a separate disposable database:
-TEST_MONGO=true MONGO_DATABASE=campaigniq_test sbt "Test / runMain AnalyticsChecks"
-# After StoreAnalytics has run twice in that same database:
-MONGO_DATABASE=campaigniq_test .venv/bin/python scripts/validate_mongo.py
+TEST_MONGO=true MONGO_DATABASE=campaigniq_c01_c06_test sbt "Test / runMain MongoBatchChecks"
 ```
 
-`validate_mongo.py` expects the dedicated `real-sample-check` dataset written by `AnalyticsChecks`; it only reads. `AnalyticsChecks` writes test data only when `TEST_MONGO=true`. Use an isolated test database for it.
-
-Evidence in `docs/evidence/` records the actual run, not fabricated results. Tested locally with Java 21.0.12.1, Spark 4.0.1, MongoDB 8.2.9 on macOS arm64. The shared Compose image remains MongoDB 8.0; that exact Docker deployment was not run here.
-
-The shared sample produced 10,000 impressions, 3,615 clicks, 517 conversions, 637 campaigns and 10,414 campaign/windows. Every campaign/window metric, rate and exact user count was reconciled with a separate Python implementation. Benchmarks used the same cached impression projection, per-campaign grouping and shuffle settings, with warmups and three alternating trials each. HLL mean relative error was 0.8549%; maximum was 25%. Median exact time was 84.963 ms versus 88.196 ms for HLL in this run: **no speedup on this small sample**. Small group counts can have high relative errors; RSD is not a per-group error guarantee. Heap observations are JVM-wide after-query snapshots, not peak or isolated algorithm memory. These development results do not establish full-scale performance.
-
-References: [MongoDB 11.0 Spark 4 support](https://www.mongodb.com/docs/spark-connector/current/release-notes/), [replacement/upsert options](https://www.mongodb.com/docs/spark-connector/current/batch-mode/batch-write-config/), [Spark approximate distinct semantics](https://spark.apache.org/docs/4.0.0/api/sql/).
+Use a dedicated empty test database. The check refuses to run without `TEST_MONGO=true`. Local verification used Java 21.0.12.1 and MongoDB 8.2.9 on macOS arm64; the exact Compose MongoDB 8.0 deployment was not tested here.

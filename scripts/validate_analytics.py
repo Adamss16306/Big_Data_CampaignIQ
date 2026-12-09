@@ -62,15 +62,6 @@ def validate(root, events_path, sample_path):
     for row in windows:
         assert row["source"] == "batch_reference" and row["window_end_seconds"] == row["window_start_seconds"] + 300
         check_metrics(row, expected_metrics(by_window[(row["campaign"], row["window_start_seconds"])]))
-    alerts = read_parts(root, "alerts")
-    assert len(alerts) == len(history) * 3
-    cutoff = max(e["event_time_seconds"] for e in events)
-    for row in alerts:
-        mature = row["last_impression_seconds"] is not None and cutoff - row["last_impression_seconds"] >= row["conversion_grace_seconds"]
-        active = {"low_ctr": row["impressions"] >= row["min_impressions"] and row["ctr"] < row["min_ctr"],
-                  "low_observed_cvr": mature and row["clicks"] >= row["min_clicks"] and row["observed_cvr_proxy"] < row["min_cvr"],
-                  "clicks_without_conversions": mature and row["clicks"] >= row["zero_conversion_clicks"] and row["conversions"] == 0}[row["rule"]]
-        assert row["active"] == bool(active) and row["conversion_mature"] == mature
     comparison = read_parts(root, "benchmark_counts")
     assert len(comparison) == len(by_campaign)
     for row in comparison:
@@ -82,11 +73,10 @@ def validate(root, events_path, sample_path):
     assert all(r["dataset_id"] == dataset_id and r["input_rows"] == len(sample) and r["elapsed_ms"] > 0 for r in trials)
     summary = dict(dataset_id=dataset_id, events=len(events), sample_rows=len(sample), campaigns=len(history),
                    windows=len(windows), **dict(Counter(e["event_type"] for e in events)),
-                   active_alerts=dict(Counter(r["rule"] for r in alerts if r["active"])),
                    mean_relative_error=statistics.mean(r["relative_error"] for r in comparison),
                    max_relative_error=max(r["relative_error"] for r in comparison),
                    median_ms={a: statistics.median(r["elapsed_ms"] for r in trials if r["algorithm"] == a) for a in ("exact", "hll")},
-                   checks="PASS: TSV counts, every campaign/window metric, rankings, null rates, alert evaluations, exact/HLL comparison and trial provenance")
+                   checks="PASS: TSV counts, every campaign/window metric, rankings, null rates, exact/HLL comparison and trial provenance")
     return summary
 
 
