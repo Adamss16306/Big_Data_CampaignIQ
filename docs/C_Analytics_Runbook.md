@@ -1,6 +1,6 @@
-# Tasbeeh — C01–C08
+# Tasbeeh — C01–C09
 
-This branch contains C01–C08, built on Adam's existing ingestion commit `91428df` and shared real sample. C07 adds a tested Spark foreachBatch sink. C08 adds configurable rule-based alerts. C09 dashboard and C10 feature-specific work remain deferred.
+This branch contains C01–C09, built on Adam's existing ingestion commit `91428df` and shared real sample. C07 adds a tested Spark foreachBatch sink. C08 adds configurable rule-based alerts. C09 adds the Streamlit dashboard. C10 feature-specific work remains deferred.
 
 | Card | Implementation |
 |---|---|
@@ -11,8 +11,9 @@ This branch contains C01–C08, built on Adam's existing ingestion commit `91428
 | C05 | Alternating repeated trials with wall time, process CPU, GC time and JVM heap snapshots |
 | C06 | MongoDB collection/key validators and indexes; import real batch results using the Java driver |
 | C07 | Spark–MongoDB idempotent campaign/window snapshots; see [hookup and tests](C07_Spark_MongoDB_Integration.md) |
-
 | C08 | Configurable campaign alerts with conversion grace; see [execution and tests](C08_Rule_Based_Alerts.md) |
+
+| C09 | Streamlit views for real historical/streaming results, alerts and benchmarks; see [setup and tests](C09_Streamlit_Dashboard.md) |
 
 ## Run C01–C05
 
@@ -63,7 +64,7 @@ Defaults: `MONGO_URI=mongodb://localhost:27018`, `MONGO_DATABASE=campaigniq`. Ov
 | streaming_metrics | dataset_id, source, campaign, window_start_seconds, window_end_seconds | Schema/index design from C06; C07 writes streaming snapshots |
 | alerts | dataset_id, source, campaign, rule | C08 stores current rule evaluations |
 
-Key fields are required and typed by MongoDB validators. Unique compound indexes prevent duplicate logical records; additional indexes support campaign, window and active-alert lookups. MongoDB manages `_id`; repeated imports match by the unique logical key and preserve existing document identities. Batch import is restricted to the four completed historical/benchmark export collections. C07 adds its foreachBatch sink separately. C08 adds alert evaluation; the dashboard remains deferred.
+Key fields are required and typed by MongoDB validators. Unique compound indexes prevent duplicate logical records; additional indexes support campaign, window and active-alert lookups. MongoDB manages `_id`; repeated imports match by the unique logical key and preserve existing document identities. Batch import is restricted to the four completed historical/benchmark export collections. C07 adds its foreachBatch sink separately. C08 adds alert evaluation, and C09 provides the read-only Streamlit dashboard.
 
 C06 regression checks use real JSON exports and an isolated MongoDB database, import twice, compare every document and check indexes plus empty future-feature collections:
 

@@ -4,7 +4,7 @@ Real Criteo campaign ingestion and historical analytics using Scala, Spark, Kafk
 
 - [Dataset and ingestion setup](docs/Dataset_Setup.md)
 - [Infrastructure setup](docs/A10_Infrastructure_Setup.md)
-- [Tasbeeh's C01–C08 analytics and MongoDB integration](docs/C_Analytics_Runbook.md)
+- [Tasbeeh's C01–C09 analytics and MongoDB integration](docs/C_Analytics_Runbook.md)
 
 ```sh
 sbt "runMain HistoricalAnalysis" "runMain DistinctBenchmark"
@@ -13,4 +13,14 @@ python3 scripts/validate_analytics.py
 
 Use Java 21 and sbt. The shared real dataset is included. C06 can import the generated batch results into MongoDB with `sbt "runMain StoreAnalytics"`.
 
-Current branch scope is C01–C08. [C07 Spark–MongoDB sink and hookup instructions](docs/C07_Spark_MongoDB_Integration.md) include real-data retry and checkpoint-restart tests. [C08 rule-based alerts](docs/C08_Rule_Based_Alerts.md) support historical data and stored streaming metrics; the dashboard remains deferred.
+Current branch scope is C01–C09. [C07 Spark–MongoDB sink and hookup instructions](docs/C07_Spark_MongoDB_Integration.md) include real-data retry and checkpoint-restart tests. [C08 rule-based alerts](docs/C08_Rule_Based_Alerts.md) support historical data and stored streaming metrics; [C09 Streamlit dashboard](docs/C09_Streamlit_Dashboard.md) displays the real historical, streaming, alert and benchmark results.
+
+## Dashboard
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r dashboard/requirements.lock.txt
+.venv/bin/python -m streamlit run dashboard/app.py
+```
+
+Generate the real analysis exports first using the runbook. Choose MongoDB / Streaming to read C07 snapshots; the dashboard has no mock-data fallback.
