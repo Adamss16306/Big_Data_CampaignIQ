@@ -1,0 +1,4 @@
+C08 real-data integration verified 2026-12-10.
+PASS real-data threshold boundaries, minimum-count eligibility, null rates and delayed-conversion pending states
+PASS MongoDB retry idempotence, active-to-clear replacement and stale-cutoff rejection
+PASS real C07 MongoDB windows -> campaign aggregation -> C08 evaluations and empty-source handling

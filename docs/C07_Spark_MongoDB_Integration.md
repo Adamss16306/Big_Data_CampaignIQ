@@ -1,6 +1,6 @@
 # C07 — Spark–MongoDB integration
 
-`SparkMongoSink` stores complete campaign/window aggregate snapshots in MongoDB using the existing Java driver 5.1.4. It supports Spark 4.0.1 / Scala 2.13.16 and introduces no extra connector dependency. C08 alert evaluation and C09 dashboard remain out of scope.
+`SparkMongoSink` stores complete campaign/window aggregate snapshots in MongoDB using the existing Java driver 5.1.4. It supports Spark 4.0.1 / Scala 2.13.16 and introduces no extra connector dependency. C08 alert evaluation is available separately; see [C08 rule-based alerts](C08_Rule_Based_Alerts.md). The C09 dashboard remains deferred.
 
 ## Connect Shahd's aggregated stream
 

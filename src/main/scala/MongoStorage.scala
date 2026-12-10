@@ -8,7 +8,7 @@ case class MongoConfig(uri: String = sys.env.getOrElse("MONGO_URI", "mongodb://l
     database: String = sys.env.getOrElse("MONGO_DATABASE", "campaigniq"))
 
 /** C06 collection design and import of real batch exports using the Java driver.
-  * Streaming collection and alert keys are defined here; their producers are not implemented.
+  * Streaming and alert keys are defined here; SparkMongoSink and AlertStorage supply their writers.
   */
 object MongoStorage {
   val keys = Map(
