@@ -1,6 +1,6 @@
-# Tasbeeh — C01–C06
+# Tasbeeh — C01–C07
 
-This branch contains C01–C06 only, built on Adam's existing ingestion commit `91428df` and shared real sample. The C07 streaming adapter, C08 alert engine, C09 dashboard and C10 feature-specific validation have been removed from the current branch contents. Earlier commits remain in Git history.
+This branch contains C01–C07, built on Adam's existing ingestion commit `91428df` and shared real sample. C07 adds a tested Spark foreachBatch sink. C08 alert rules, C09 dashboard and C10 feature-specific work remain deferred.
 
 | Card | Implementation |
 |---|---|
@@ -10,6 +10,7 @@ This branch contains C01–C06 only, built on Adam's existing ingestion commit `
 | C04 | Spark HyperLogLog++ comparison against exact counting on the same input |
 | C05 | Alternating repeated trials with wall time, process CPU, GC time and JVM heap snapshots |
 | C06 | MongoDB collection/key validators and indexes; import real batch results using the Java driver |
+| C07 | Spark–MongoDB idempotent campaign/window snapshots; see [hookup and tests](C07_Spark_MongoDB_Integration.md) |
 
 ## Run C01–C05
 
@@ -34,7 +35,7 @@ Outputs under `analytics-output/`: `historical_metrics`, `window_metrics`, `benc
 
 Impressions and clicks come from the canonical generated events. Conversions are the 517 deduplicated conversion events, not the 518 repeated conversion flags in source rows. Adam's conversion identity and campaign selection are preserved. CTR is clicks/impressions; observed CVR proxy is conversion events/clicks. Rates are fractions and undefined denominators are null. Delayed conversion events remain at their recorded times, so CVR is an observed event ratio rather than a cohort conversion rate. Cost is a relative Criteo indicator, not currency. Unique counts include impression users only and cannot be added across campaigns or windows to obtain a global audience.
 
-Historical windows use `[start, end)` intervals of 300 relative event-time seconds. They are labelled `batch_reference`. No live streaming producer, sink or checkpoint integration is implemented here. Epoch-derived 1970 dates are relative dataset times, not actual advertising calendar dates.
+Historical windows use `[start, end)` intervals of 300 relative event-time seconds. They are labelled `batch_reference`. These historical exports remain offline; C07 separately provides the streaming sink and checkpoint integration. Epoch-derived 1970 dates are relative dataset times, not actual advertising calendar dates.
 
 The independent Python check verifies source TSV event counts and all 637 campaign and 10,414 window aggregates, exact users, rates, rankings and benchmark provenance. See `docs/evidence/analytics_validation.json` and raw `benchmark_trials.json`.
 
@@ -57,10 +58,10 @@ Defaults: `MONGO_URI=mongodb://localhost:27018`, `MONGO_DATABASE=campaigniq`. Ov
 | window_metrics | dataset_id, source, campaign, window_start_seconds, window_end_seconds | Real historical window metrics |
 | benchmark_counts | dataset_id, run_id, campaign | Real exact/HLL comparison |
 | benchmark_trials | dataset_id, run_id, algorithm, trial | Real timing/resource trials |
-| streaming_metrics | dataset_id, source, campaign, window_start_seconds, window_end_seconds | Schema/index design only, as required by C06 |
+| streaming_metrics | dataset_id, source, campaign, window_start_seconds, window_end_seconds | Schema/index design from C06; C07 writes streaming snapshots |
 | alerts | dataset_id, source, campaign, rule | Schema/index design only, as required by C06 |
 
-Key fields are required and typed by MongoDB validators. Unique compound indexes prevent duplicate logical records; additional indexes support campaign, window and active-alert lookups. MongoDB manages `_id`; repeated imports match by the unique logical key and preserve existing document identities. Batch import is restricted to the four completed historical/benchmark export collections. There is no Spark foreachBatch callback, alert evaluation or dashboard.
+Key fields are required and typed by MongoDB validators. Unique compound indexes prevent duplicate logical records; additional indexes support campaign, window and active-alert lookups. MongoDB manages `_id`; repeated imports match by the unique logical key and preserve existing document identities. Batch import is restricted to the four completed historical/benchmark export collections. C07 adds its foreachBatch sink separately; alert evaluation and dashboard remain deferred.
 
 C06 regression checks use real JSON exports and an isolated MongoDB database, import twice, compare every document and check indexes plus empty future-feature collections:
 

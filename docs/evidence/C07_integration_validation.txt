@@ -1,0 +1,5 @@
+C07 verified 2026-12-10 against real Criteo events and isolated MongoDB.
+PASS real-window batch retries, updated snapshots, stale-batch rejection, empty batch and null rates
+PASS input rejection without writes and native Spark window.start/end normalization
+PASS Structured Streaming foreachBatch, HLL snapshots and checkpoint restart: 10414 windows match real-data batch reference
+Kafka source hookup is not part of this test.

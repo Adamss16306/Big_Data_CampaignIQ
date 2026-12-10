@@ -21,3 +21,6 @@ Compile / run / javaOptions ++= Seq(
   "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
   "-Dio.netty.tryReflectionSetAccessible=true"
 )
+
+Test / run / fork := true
+Test / run / javaOptions ++= (Compile / run / javaOptions).value
