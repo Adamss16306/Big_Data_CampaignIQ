@@ -1,6 +1,6 @@
-# Tasbeeh — C01–C09
+# Tasbeeh — C01–C10
 
-This branch contains C01–C09, built on Adam's existing ingestion commit `91428df` and shared real sample. C07 adds a tested Spark foreachBatch sink. C08 adds configurable rule-based alerts. C09 adds the Streamlit dashboard. C10 feature-specific work remains deferred.
+This branch contains C01–C10, built on Adam's existing ingestion commit `91428df` and shared real sample. C07 adds a tested Spark foreachBatch sink. C08 adds configurable rule-based alerts. C09 adds the Streamlit dashboard. C10 validates the full analytics/dashboard scope with fresh real-data evidence.
 
 | Card | Implementation |
 |---|---|
@@ -12,8 +12,8 @@ This branch contains C01–C09, built on Adam's existing ingestion commit `91428
 | C06 | MongoDB collection/key validators and indexes; import real batch results using the Java driver |
 | C07 | Spark–MongoDB idempotent campaign/window snapshots; see [hookup and tests](C07_Spark_MongoDB_Integration.md) |
 | C08 | Configurable campaign alerts with conversion grace; see [execution and tests](C08_Rule_Based_Alerts.md) |
-
 | C09 | Streamlit views for real historical/streaming results, alerts and benchmarks; see [setup and tests](C09_Streamlit_Dashboard.md) |
+| C10 | Reproducible real-data validation; see [results and commands](C10_Validation_Report.md) |
 
 ## Run C01–C05
 

@@ -4,7 +4,7 @@ Real Criteo campaign ingestion and historical analytics using Scala, Spark, Kafk
 
 - [Dataset and ingestion setup](docs/Dataset_Setup.md)
 - [Infrastructure setup](docs/A10_Infrastructure_Setup.md)
-- [Tasbeeh's C01–C09 analytics and MongoDB integration](docs/C_Analytics_Runbook.md)
+- [Tasbeeh's C01–C10 analytics and MongoDB integration](docs/C_Analytics_Runbook.md)
 
 ```sh
 sbt "runMain HistoricalAnalysis" "runMain DistinctBenchmark"
@@ -13,7 +13,7 @@ python3 scripts/validate_analytics.py
 
 Use Java 21 and sbt. The shared real dataset is included. C06 can import the generated batch results into MongoDB with `sbt "runMain StoreAnalytics"`.
 
-Current branch scope is C01–C09. [C07 Spark–MongoDB sink and hookup instructions](docs/C07_Spark_MongoDB_Integration.md) include real-data retry and checkpoint-restart tests. [C08 rule-based alerts](docs/C08_Rule_Based_Alerts.md) support historical data and stored streaming metrics; [C09 Streamlit dashboard](docs/C09_Streamlit_Dashboard.md) displays the real historical, streaming, alert and benchmark results.
+Current branch scope is C01–C10. [C07 Spark–MongoDB sink and hookup instructions](docs/C07_Spark_MongoDB_Integration.md) include real-data retry and checkpoint-restart tests. [C08 rule-based alerts](docs/C08_Rule_Based_Alerts.md) support historical data and stored streaming metrics; [C09 Streamlit dashboard](docs/C09_Streamlit_Dashboard.md) displays the real historical, streaming, alert and benchmark results.
 
 ## Dashboard
 
@@ -24,3 +24,13 @@ python3 -m venv .venv
 ```
 
 Generate the real analysis exports first using the runbook. Choose MongoDB / Streaming to read C07 snapshots; the dashboard has no mock-data fallback.
+
+## Validation
+
+[C10 results and reproducible validation](docs/C10_Validation_Report.md) cover real analytics, MongoDB storage, streaming recovery, alerts and dashboard charts.
+
+```sh
+TEST_MONGO=true MONGO_URI=mongodb://localhost:27018 .venv/bin/python scripts/validate_project.py
+```
+
+The suite regenerates local exports and uses fresh test databases. Live Kafka/platform integration is outside this validation.

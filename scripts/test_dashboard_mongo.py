@@ -28,7 +28,8 @@ try:
         writes = [ReplaceOne({key: row[key] for key in KEYS[name]}, row, upsert=True) for row in rows]
         db[name].bulk_write(writes)
     # Reuse genuine C07 window documents and matching C08 evaluations from the earlier passed integration test.
-    source = client['campaigniq_c08_test']
+    fixture_database = os.environ.get('C09_STREAM_FIXTURE_DATABASE', 'campaigniq_c08_test')
+    source = client[fixture_database]
     namespaces = sorted(source.streaming_metrics.distinct('dataset_id'))
     assert namespaces, 'Run C08 AlertChecks once to prepare real streaming test output.'
     namespace = namespaces[-1]
@@ -58,6 +59,12 @@ try:
     widget(app, 'button', 'Refresh now').click().run(timeout=45)
     clean(app)
     assert [m.value for m in app.metric[:3]] == ['10,000','3,615','517']
+    from bson.json_util import dumps
+    import hashlib
+    def fingerprint():
+        return {name: hashlib.sha256(''.join(sorted(dumps(row, sort_keys=True) for row in db[name].find())).encode()).hexdigest()
+                for name in ('historical_metrics', 'window_metrics', 'streaming_metrics', 'alerts', 'benchmark_counts', 'benchmark_trials')}
+    before_ui = fingerprint()
     widget(app, 'toggle', 'Refresh every 10 seconds').set_value(True).run(timeout=45)
     clean(app)
     assert any('auto-refresh every 10 seconds' in caption.value for caption in app.caption)
@@ -76,9 +83,11 @@ try:
     assert app.metric[0].value == f'{exact:.2f} ms'
     assert db.streaming_metrics.count_documents({}) == 10414
     assert db.historical_metrics.count_documents({}) == 637
+    assert fingerprint() == before_ui, 'Dashboard changed stored analytics'
+    print('PASS MongoDB read-only fingerprints for every analytics collection')
     print('PASS MongoDB historical metrics, genuine C07/C08 results, manual refresh after real writes, auto-refresh toggle, non-additive streaming audiences, alert isolation and benchmarks')
     # Streaming-only database is supported even without historical exports/collections.
-    os.environ['MONGO_DATABASE'] = 'campaigniq_c08_test'
+    os.environ['MONGO_DATABASE'] = fixture_database
     standalone = AppTest.from_file(app_path).run(timeout=45)
     widget(standalone, 'radio', 'Data source').set_value('MongoDB').run(timeout=45)
     widget(standalone, 'radio', 'Analysis mode').set_value('Streaming').run(timeout=45)

@@ -89,10 +89,12 @@ TEST_MONGO=true MONGO_URI=mongodb://127.0.0.1:27028 \
 .venv/bin/python scripts/test_dashboard_mongo.py
 ```
 
-The C09 MongoDB test automatically chooses a fresh `campaigniq_c09_test_*` database unless `MONGO_DATABASE` is supplied. It refuses an existing streaming fixture in that destination. It copies actual exported and C07/C08 result documents, tests read-only views and a refresh after additional real documents are written by the test, and preserves the database for inspection. It never drops databases. The app itself performs only reads.
+The C09 MongoDB test automatically chooses a fresh `campaigniq_c09_test_*` database unless `MONGO_DATABASE` is supplied. It refuses an existing streaming fixture in that destination. It copies actual exported and C07/C08 result documents, tests read-only views and a refresh after additional real documents are written by the test, and preserves the database for inspection. It never drops databases. The app itself performs only reads. C10 also compares document fingerprints before/after UI interactions. The optional `C09_STREAM_FIXTURE_DATABASE` environment variable selects a fresh C08 fixture database instead of the default `campaigniq_c08_test`.
 
 Verified totals: 10,000 impressions, 3,615 clicks, 517 conversions, 637 campaigns, 10,414 windows and 1,911 C08 evaluations. Tests also exercise partial campaign/time scopes, correct weighted rates, omission of non-additive audiences, campaign details/comparison, alert source/state filters, benchmark runs/campaigns, dataset isolation, duplicate/row-limit/incomplete-export rejection, missing-data states, streaming-only storage and sanitized unavailable-server handling. The auto-refresh toggle and native fragment configuration were tested; manual refresh was verified after actual new MongoDB writes.
 
 Browser QA verified rendering of real KPIs and the trend chart, sidebar navigation and campaign comparison. Narrow-screen review caught and fixed header overlap and comparison number formatting. HTTP health returned `ok`. Test environment: Python 3.13, Streamlit 1.68.0, pandas 2.3.3, Altair 6.4.0 and PyMongo 4.20.2; MongoDB 8.2.9. No live advertising platform or Kafka source was required for these dashboard checks.
 
 Evidence: `docs/evidence/C09_dashboard_validation.txt`. Native timer behavior follows [Streamlit fragments](https://docs.streamlit.io/develop/api-reference/execution-flow/st.fragment); UI checks use [Streamlit AppTest](https://docs.streamlit.io/develop/concepts/app-testing).
+
+For the full repeatable suite, including chart-payload checks against raw events, see [C10 validation](C10_Validation_Report.md).

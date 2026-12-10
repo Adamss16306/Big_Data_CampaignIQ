@@ -1,0 +1,274 @@
+{
+  "status": "passed",
+  "run_id": "20261210T111714Z-01f8079f",
+  "started_utc": "2026-12-10T11:17:14.082485+00:00",
+  "base_revision": "f82024f8642a95b453038300eab5bc9d965a7139",
+  "source_sha256": "f78b7c233132b21b2149d6b788d3301a49a3422bfcf46d49f3574aefaa1878ee",
+  "source_files": {
+    ".streamlit/config.toml": "26950c5ba72a6d78255e9d65e2a70f12867bced4f63d859dcd5be30e58537823",
+    "build.sbt": "3b1246b1293b55abc75ea1628a9ee4c432d30dc60b16f4d0a6179fe8a1b3b01a",
+    "dashboard/app.py": "77f9025714be6accc7bf003c6f63c54181c0f298f217d08019c462df80385c7b",
+    "dashboard/data.py": "44c560fcc0ce789ac8756b62d16a02edda7b3fd4c5ea5a15ac7cdba670442a4d",
+    "dashboard/requirements.lock.txt": "0de0bde0da427db9725ec11b6c4c81a916bf3d0f91d8e949f8916cb075526753",
+    "project/build.properties": "bc2e83307ba4a40cb286711cee6f644d9bca62ab2d791053000c7c9ce7a82bb2",
+    "scripts/test_dashboard.py": "f84b17c36e98eb2162f4394d682ab91b907b3ebd31aa96749744c114ccbb7f0a",
+    "scripts/test_dashboard_mongo.py": "e7f767682ed638cfb421085fe9656751d0becd6b47d20f66cd872c2713afc3f5",
+    "scripts/validate_alerts.py": "9541f622a724cae0c7d5b93bd2e51e696474b05b26ce60cdfe25eec1f4c44bbc",
+    "scripts/validate_analytics.py": "b743f29482639baf479ddccb47b1338f142efe79229df02295aa1c58c28ea7f8",
+    "scripts/validate_dashboard_charts.py": "e89b9cc93fa64ae31d84f974efd9544489ad775a918a489f29f59ebffcb33ba8",
+    "scripts/validate_project.py": "fbb2a340b722914cf962eb2495a054d345aae885acb10deb7e47fb0d312da50a",
+    "src/main/scala/AlertRules.scala": "45479146da62a2a988de6fcf80736d34e1d5eb3f7d513c9dd3e75695fc674188",
+    "src/main/scala/AlertStorage.scala": "ca5976fdd6f04696ec088374c17581ab9568b307bc7b7a9696ca525931dd5874",
+    "src/main/scala/CampaignAnalytics.scala": "c4626ee9bd71d6c4b8ced7691ffb0cd6dded46a05a26088c8af849ed425a5b76",
+    "src/main/scala/CriteoSchema.scala": "51c0f993187726349dc2c4b60a527f3cd0d80731242fea387e70e5114ead2755",
+    "src/main/scala/DatasetCleaner.scala": "7a8ad06c84b69089d5863ebe358ff8f1b47c6dfec6137665fb50d5876c278adf",
+    "src/main/scala/DatasetExplorer.scala": "d9b7425e4e3b9e53d2219de0cd211c7bba5ae085454266dddab9e8f4d3a84351",
+    "src/main/scala/DatasetSampler.scala": "7e0c677ea45a1b23fe3c3ffdf2d37874552a969e5e1b66ea3e8b33f1581f5f7f",
+    "src/main/scala/DistinctBenchmark.scala": "ce26ec30479024b8f52ecfb1954707b8443ee204c96c18dbfecf310371662a9f",
+    "src/main/scala/EventTransformer.scala": "78e9acc40d3eaf7e6e0f95a14b2277fa6a32c1a16d782b931d708bc2b9265f22",
+    "src/main/scala/KafkaEventProducer.scala": "2a23796fbe11fe70e747b9360a73b22f395ffaefe1cb7d4146996f20170c110b",
+    "src/main/scala/KafkaEventValidator.scala": "fa42f1a3cfcd99e3badba81318c7391b74d75309399d157f4308a9e2e40b19d6",
+    "src/main/scala/MongoStorage.scala": "c0858eda7367cd67414795112831ead54a371af7e6b010c91448574ab0e1367a",
+    "src/main/scala/SparkMongoSink.scala": "c3ddf50625356f1b8702b11d95ac8bdd100d77e617d8d3b8a9695c7082ac4935",
+    "src/test/scala/AlertChecks.scala": "46f0b9476af3d1614366d30c5ad7e199acf492e64a819e0ec877038f86df1956",
+    "src/test/scala/MongoBatchChecks.scala": "4f0f8154ecbc5c6116aec8be642a90ec49e65835de268bce0c11f5afde9fa524",
+    "src/test/scala/SparkMongoSinkChecks.scala": "18e619c90cc7c4384d9bbf2d22094b33dd4cda4a20a0fbba40bee72d1b00d6c9"
+  },
+  "test_databases": {
+    "batch": "campaigniq_c10_test_999f484358_batch",
+    "stream": "campaigniq_c10_test_999f484358_stream",
+    "alerts": "campaigniq_c10_test_999f484358_alerts",
+    "dashboard": "campaigniq_c10_test_999f484358_dashboard"
+  },
+  "input_sha256": {
+    "dataset/campaign_events.jsonl": "f8098fff38c2d005433c9348ef557b31c4324b5ee81ba7cbc33d929b25ede629",
+    "dataset/criteo_sample.tsv": "0c57c4eed5f9b2446a45118de49c0ad6f6936db848129f47ebd4953a9f99828f"
+  },
+  "versions": {
+    "streamlit": "1.68.0",
+    "pandas": "2.3.3",
+    "altair": "6.4.0",
+    "pymongo": "4.20.2",
+    "pyarrow": "26.0.1",
+    "mongodb": "8.2.9"
+  },
+  "python": "3.13.0",
+  "stages": [
+    {
+      "name": "build_and_real_exports",
+      "exit_code": 0,
+      "elapsed_seconds": 26.157,
+      "checks": []
+    },
+    {
+      "name": "analytics_oracle",
+      "exit_code": 0,
+      "elapsed_seconds": 0.343,
+      "checks": []
+    },
+    {
+      "name": "alert_oracle",
+      "exit_code": 0,
+      "elapsed_seconds": 0.132,
+      "checks": []
+    },
+    {
+      "name": "mongodb_batch_documents",
+      "exit_code": 0,
+      "elapsed_seconds": 7.757,
+      "checks": [
+        "PASS historical_metrics: 637 real batch documents match after two imports",
+        "PASS window_metrics: 10414 real batch documents match after two imports",
+        "PASS benchmark_counts: 637 real batch documents match after two imports",
+        "PASS benchmark_trials: 6 real batch documents match after two imports",
+        "PASS C06: real batch storage, indexes and empty future-feature collections"
+      ]
+    },
+    {
+      "name": "streaming_retries_and_checkpoint",
+      "exit_code": 0,
+      "elapsed_seconds": 16.353,
+      "checks": [
+        "PASS real-window batch retries, updated snapshots, stale-batch rejection, empty batch and null rates",
+        "PASS input rejection without writes and native Spark window.start/end normalization",
+        "PASS Structured Streaming foreachBatch, HLL snapshots and checkpoint restart: 10414 windows match real-data batch reference"
+      ]
+    },
+    {
+      "name": "alert_lifecycle_and_streaming",
+      "exit_code": 0,
+      "elapsed_seconds": 13.295,
+      "checks": [
+        "PASS real-data threshold boundaries, minimum-count eligibility, null rates and delayed-conversion pending states",
+        "PASS MongoDB retry idempotence, active-to-clear replacement and stale-cutoff rejection",
+        "PASS real C07 MongoDB windows -> campaign aggregation -> C08 evaluations and empty-source handling"
+      ]
+    },
+    {
+      "name": "dashboard_exports",
+      "exit_code": 0,
+      "elapsed_seconds": 2.407,
+      "checks": [
+        "PASS real-data calculations, dataset/source isolation, complete-window filtering, non-additive audiences, duplicate and row-limit guards",
+        "PASS real dashboard KPIs, campaign/time filters, details, comparisons, alert states, benchmark run/campaign filters and honest empty/streaming states"
+      ]
+    },
+    {
+      "name": "chart_payloads",
+      "exit_code": 0,
+      "elapsed_seconds": 1.595,
+      "checks": [
+        "PASS actual Arrow/Vega chart payloads: 56 observed daily periods, raw-event counts, weighted rates, missing periods, campaign/hour/time filters and detail CVR null denominators",
+        "PASS benchmark chart uses every recorded trial, correct runtime units and algorithm identity"
+      ]
+    },
+    {
+      "name": "dashboard_mongodb",
+      "exit_code": 0,
+      "elapsed_seconds": 38.31,
+      "checks": [
+        "PASS MongoDB read-only fingerprints for every analytics collection",
+        "PASS MongoDB historical metrics, genuine C07/C08 results, manual refresh after real writes, auto-refresh toggle, non-additive streaming audiences, alert isolation and benchmarks",
+        "PASS streaming-only database and safe unavailable-server state without fabricated fallback data"
+      ]
+    }
+  ],
+  "limitations": [
+    "Real file-source Structured Streaming is tested; a live Kafka broker and advertising platform are not exercised.",
+    "No full-scale performance claim, business attribution guarantee, or whole-batch MongoDB transaction is established.",
+    "Browser rendering was checked for C09; C10 checks chart payloads and interactions through native AppTest."
+  ],
+  "analytics": {
+    "dataset_id": "f8098fff38c2d005433c9348ef557b31c4324b5ee81ba7cbc33d929b25ede629",
+    "events": 14132,
+    "sample_rows": 10000,
+    "campaigns": 637,
+    "windows": 10414,
+    "impression": 10000,
+    "click": 3615,
+    "conversion": 517,
+    "mean_relative_error": 0.008548785314028041,
+    "max_relative_error": 0.25,
+    "median_ms": {
+      "exact": 67.34475,
+      "hll": 75.549666
+    },
+    "checks": "PASS: TSV counts, every campaign/window metric, rankings, null rates, exact/HLL comparison and trial provenance"
+  },
+  "alerts": {
+    "status": "PASS",
+    "campaigns": 637,
+    "evaluations": 1911,
+    "active_rules": {
+      "low_observed_cvr": 12,
+      "low_ctr": 8,
+      "clicks_without_conversions": 22
+    },
+    "checks": "Every exported alert state, count eligibility, delay readiness, threshold value and active flag matches the independent real-event oracle"
+  },
+  "benchmark_trials": [
+    {
+      "algorithm": "exact",
+      "trial": 1,
+      "elapsed_ms": 74.381625,
+      "process_cpu_ms": 192.198,
+      "heap_used_after_bytes": 274715344,
+      "gc_time_ms": 0,
+      "input_rows": 10000,
+      "input_partitions": 2,
+      "dataset_id": "f8098fff38c2d005433c9348ef557b31c4324b5ee81ba7cbc33d929b25ede629",
+      "run_id": "7b60b548-b443-47d6-8e92-5340871474e8",
+      "rsd": 0.05,
+      "spark_version": "4.0.1",
+      "java_version": "21.0.12.1",
+      "spark_master": "local[2]",
+      "shuffle_partitions": 4
+    },
+    {
+      "algorithm": "hll",
+      "trial": 1,
+      "elapsed_ms": 101.672792,
+      "process_cpu_ms": 354.252,
+      "heap_used_after_bytes": 191933416,
+      "gc_time_ms": 9,
+      "input_rows": 10000,
+      "input_partitions": 2,
+      "dataset_id": "f8098fff38c2d005433c9348ef557b31c4324b5ee81ba7cbc33d929b25ede629",
+      "run_id": "7b60b548-b443-47d6-8e92-5340871474e8",
+      "rsd": 0.05,
+      "spark_version": "4.0.1",
+      "java_version": "21.0.12.1",
+      "spark_master": "local[2]",
+      "shuffle_partitions": 4
+    },
+    {
+      "algorithm": "hll",
+      "trial": 2,
+      "elapsed_ms": 75.549666,
+      "process_cpu_ms": 204.85,
+      "heap_used_after_bytes": 249605096,
+      "gc_time_ms": 0,
+      "input_rows": 10000,
+      "input_partitions": 2,
+      "dataset_id": "f8098fff38c2d005433c9348ef557b31c4324b5ee81ba7cbc33d929b25ede629",
+      "run_id": "7b60b548-b443-47d6-8e92-5340871474e8",
+      "rsd": 0.05,
+      "spark_version": "4.0.1",
+      "java_version": "21.0.12.1",
+      "spark_master": "local[2]",
+      "shuffle_partitions": 4
+    },
+    {
+      "algorithm": "exact",
+      "trial": 2,
+      "elapsed_ms": 67.34475,
+      "process_cpu_ms": 186.204,
+      "heap_used_after_bytes": 180394472,
+      "gc_time_ms": 3,
+      "input_rows": 10000,
+      "input_partitions": 2,
+      "dataset_id": "f8098fff38c2d005433c9348ef557b31c4324b5ee81ba7cbc33d929b25ede629",
+      "run_id": "7b60b548-b443-47d6-8e92-5340871474e8",
+      "rsd": 0.05,
+      "spark_version": "4.0.1",
+      "java_version": "21.0.12.1",
+      "spark_master": "local[2]",
+      "shuffle_partitions": 4
+    },
+    {
+      "algorithm": "exact",
+      "trial": 3,
+      "elapsed_ms": 60.260167,
+      "process_cpu_ms": 155.229,
+      "heap_used_after_bytes": 243309032,
+      "gc_time_ms": 0,
+      "input_rows": 10000,
+      "input_partitions": 2,
+      "dataset_id": "f8098fff38c2d005433c9348ef557b31c4324b5ee81ba7cbc33d929b25ede629",
+      "run_id": "7b60b548-b443-47d6-8e92-5340871474e8",
+      "rsd": 0.05,
+      "spark_version": "4.0.1",
+      "java_version": "21.0.12.1",
+      "spark_master": "local[2]",
+      "shuffle_partitions": 4
+    },
+    {
+      "algorithm": "hll",
+      "trial": 3,
+      "elapsed_ms": 63.779916,
+      "process_cpu_ms": 174.26,
+      "heap_used_after_bytes": 160617888,
+      "gc_time_ms": 2,
+      "input_rows": 10000,
+      "input_partitions": 2,
+      "dataset_id": "f8098fff38c2d005433c9348ef557b31c4324b5ee81ba7cbc33d929b25ede629",
+      "run_id": "7b60b548-b443-47d6-8e92-5340871474e8",
+      "rsd": 0.05,
+      "spark_version": "4.0.1",
+      "java_version": "21.0.12.1",
+      "spark_master": "local[2]",
+      "shuffle_partitions": 4
+    }
+  ],
+  "finished_utc": "2026-12-10T11:19:00.609474+00:00"
+}

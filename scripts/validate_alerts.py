@@ -1,6 +1,7 @@
 """Independent rule oracle using only the shared real events and Python standard library."""
 import collections
 import json
+import hashlib
 from pathlib import Path
 
 events = [json.loads(line) for line in Path('dataset/campaign_events.jsonl').read_text().splitlines()]
@@ -11,10 +12,15 @@ cutoff = max(e['event_time_seconds'] for e in events)
 alerts = [json.loads(line) for part in Path('analytics-output/alerts').glob('part-*.json') for line in part.read_text().splitlines()]
 assert len(alerts) == len(by_campaign) * 3
 assert len({(r['campaign'], r['rule']) for r in alerts}) == len(alerts)
+dataset = hashlib.sha256(Path('dataset/campaign_events.jsonl').read_bytes()).hexdigest()
+assert {r['campaign'] for r in alerts} == set(by_campaign)
+assert all(r['dataset_id'] == dataset and r['source'] == 'historical' for r in alerts)
 for row in alerts:
     records = by_campaign[row['campaign']]
     counts = collections.Counter(e['event_type'] for e in records)
     impressions, clicks, conversions = (counts[k] for k in ('impression','click','conversion'))
+    assert (row['impressions'], row['clicks'], row['conversions']) == (impressions, clicks, conversions)
+    assert row['explanation'].strip()
     last = max((e['event_time_seconds'] for e in records if e['event_type'] == 'impression'), default=None)
     mature = last is not None and cutoff - last >= row['conversion_grace_seconds']
     if row['rule'] == 'low_ctr':
