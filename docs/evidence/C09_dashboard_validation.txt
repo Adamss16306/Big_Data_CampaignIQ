@@ -1,0 +1,7 @@
+C09 verified on 2026-12-10 using real C01–C08 outputs and isolated MongoDB.
+PASS real-data calculations, dataset/source isolation, complete-window filtering, non-additive audiences, duplicate and row-limit guards
+PASS real dashboard KPIs, campaign/time filters, details, comparisons, alert states, benchmark run/campaign filters and honest empty/streaming states
+PASS MongoDB historical metrics, genuine C07/C08 results, manual refresh after real writes, auto-refresh toggle, non-additive streaming audiences, alert isolation and benchmarks
+PASS streaming-only database and safe unavailable-server state without fabricated fallback data
+Browser: real KPI/chart rendering, sidebar comparison navigation and narrow-screen header verified.
+HTTP health: ok. No live Kafka source or external advertising platform was exercised.

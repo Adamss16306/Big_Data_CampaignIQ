@@ -1,1 +1,41 @@
 
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Build Server Protocol
+.bsp/
+
+# Scala and sbt build files
+target/
+project/target/
+project/project/
+
+# Scala tooling
+.metals/
+.bloop/
+.scala-build/
+
+# Full Criteo dataset
+dataset/criteo_attribution_dataset.tsv
+dataset/criteo_attribution_dataset.tsv.gz
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Local environment configuration
+.env
+
+# Operating system files
+.DS_Store
+Thumbs.db
+# Local analytics, Python environments and Spark runtime files
+analytics-output/
+.venv/
+__pycache__/
+.sparkStaging/
+artifacts/
+spark-warehouse/
+derby.log
+metastore_db/
