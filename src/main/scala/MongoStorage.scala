@@ -45,13 +45,23 @@ object MongoStorage {
 
   /** Import only completed historical/benchmark JSON exports. No streaming callback or connector. */
   def importBatch(root: String, c: MongoConfig): Unit = {
+    // Validate every export before opening a client or initializing/writing collections.
+    // Otherwise an unfinished later export can leave earlier collections partially imported.
+    val exports = batchCollections.map { name =>
+      val directory = Paths.get(root, name)
+      require(Files.isDirectory(directory), s"Missing batch export directory: $directory")
+      require(Files.isRegularFile(directory.resolve("_SUCCESS")), s"Unfinished batch export: $directory (missing _SUCCESS)")
+      val files = Files.list(directory)
+      val parts = try files.iterator().asScala.filter(p => Files.isRegularFile(p) &&
+        p.getFileName.toString.startsWith("part-") && p.getFileName.toString.endsWith(".json"))
+        .toVector.sortBy(_.toString) finally files.close()
+      require(parts.nonEmpty, s"No batch JSON parts for $name")
+      (name, parts)
+    }
+    initialize(c)
     val client = MongoClients.create(c.uri)
     try {
-      batchCollections.foreach { name =>
-        val files = Files.list(Paths.get(root, name))
-        val parts = try files.iterator().asScala.filter(p => p.getFileName.toString.startsWith("part-") &&
-          p.getFileName.toString.endsWith(".json")).toVector.sortBy(_.toString) finally files.close()
-        require(parts.nonEmpty, s"No batch JSON parts for $name")
+      exports.foreach { case (name, parts) =>
         val seen = scala.collection.mutable.HashSet.empty[String]
         parts.foreach { part =>
           val lines = Files.lines(part)
@@ -77,7 +87,6 @@ object StoreAnalytics {
   def main(args: Array[String]): Unit = {
     require(args.length <= 1, "Usage: StoreAnalytics [analytics-output]")
     val config = MongoConfig()
-    MongoStorage.initialize(config)
     MongoStorage.importBatch(args.headOption.getOrElse("analytics-output"), config)
   }
 }
