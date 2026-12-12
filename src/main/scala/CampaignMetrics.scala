@@ -1,0 +1,125 @@
+
+import org.apache.spark.sql.DataFrame
+import org.apache.spark.sql.functions._
+
+object CampaignMetrics {
+
+  def parseAndValidate(rawEvents: DataFrame): (DataFrame, DataFrame) = {
+
+    val parsed = rawEvents
+      .select(
+        col("raw_json"),
+        from_json(
+          col("raw_json"),
+          CampaignEventSchema.schema
+        ).alias("event")
+      )
+      .select(
+        col("raw_json"),
+        col("event.*")
+      )
+
+    val validCondition =
+      col("event_id").isNotNull &&
+        (length(trim(col("event_id"))) > 0) &&
+        col("event_type").isin("impression", "click", "conversion") &&
+        col("event_time").isNotNull &&
+        col("event_time_seconds").isNotNull &&
+        col("uid").isNotNull &&
+        (length(trim(col("uid"))) > 0) &&
+        col("campaign").isNotNull &&
+        (length(trim(col("campaign"))) > 0) &&
+        (
+          (col("event_type") === "impression" && col("cost").isNotNull) ||
+            (col("event_type") === "click") ||
+            (col("event_type") === "conversion" && col("cpo").isNotNull)
+          )
+
+    val isValid = coalesce(validCondition, lit(false))
+
+    val validEvents = parsed
+      .filter(isValid)
+      .drop("raw_json")
+
+    val invalidEvents = parsed
+      .filter(not(isValid))
+
+    (validEvents, invalidEvents)
+  }
+
+  def aggregateMetrics(
+                        events: DataFrame,
+                        useWatermark: Boolean = true
+                      ): DataFrame = {
+
+    val windowed =
+      if (useWatermark) {
+        events.withWatermark("event_time", "10 minutes")
+      } else {
+        events
+      }
+    val aggregated = windowed
+      .groupBy(
+        window(col("event_time"), "5 minutes"),
+        col("campaign")
+      )
+      .agg(
+        sum(
+          when(col("event_type") === "impression", 1L)
+            .otherwise(0L)
+        ).alias("impressions"),
+
+        sum(
+          when(col("event_type") === "click", 1L)
+            .otherwise(0L)
+        ).alias("clicks"),
+
+        sum(
+          when(col("event_type") === "conversion", 1L)
+            .otherwise(0L)
+        ).alias("conversions"),
+
+        sum(
+          when(col("event_type") === "impression", col("cost"))
+            .otherwise(0.0)
+        ).alias("total_cost"),
+
+        sum(
+          when(col("event_type") === "conversion", col("cpo"))
+            .otherwise(0.0)
+        ).alias("total_cpo"),
+
+        approx_count_distinct(col("uid"), 0.05)
+          .alias("unique_users")
+      )
+
+    aggregated
+      .withColumn(
+        "ctr",
+        when(
+          col("impressions") > 0,
+          col("clicks").cast("double") / col("impressions")
+        ).otherwise(0.0)
+      )
+      .withColumn(
+        "conversion_rate",
+        when(
+          col("clicks") > 0,
+          col("conversions").cast("double") / col("clicks")
+        ).otherwise(0.0)
+      )
+      .select(
+        col("window.start").alias("window_start"),
+        col("window.end").alias("window_end"),
+        col("campaign"),
+        col("impressions"),
+        col("clicks"),
+        col("conversions"),
+        col("total_cost"),
+        col("total_cpo"),
+        col("unique_users"),
+        col("ctr"),
+        col("conversion_rate")
+      )
+  }
+}
