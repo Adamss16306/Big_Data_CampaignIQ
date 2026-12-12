@@ -6,6 +6,10 @@ object CampaignMetrics {
 
   def parseAndValidate(rawEvents: DataFrame): (DataFrame, DataFrame) = {
 
+    def finiteNonNegative(value: org.apache.spark.sql.Column) =
+      value.isNotNull && value >= 0 && !isnan(value) &&
+        value =!= lit(Double.PositiveInfinity)
+
     val parsed = rawEvents
       .select(
         col("raw_json"),
@@ -25,14 +29,15 @@ object CampaignMetrics {
         col("event_type").isin("impression", "click", "conversion") &&
         col("event_time").isNotNull &&
         col("event_time_seconds").isNotNull &&
+        (col("event_time_seconds") >= 0) &&
         col("uid").isNotNull &&
         (length(trim(col("uid"))) > 0) &&
         col("campaign").isNotNull &&
         (length(trim(col("campaign"))) > 0) &&
         (
-          (col("event_type") === "impression" && col("cost").isNotNull) ||
+          (col("event_type") === "impression" && finiteNonNegative(col("cost"))) ||
             (col("event_type") === "click") ||
-            (col("event_type") === "conversion" && col("cpo").isNotNull)
+            (col("event_type") === "conversion" && finiteNonNegative(col("cpo")))
           )
 
     val isValid = coalesce(validCondition, lit(false))
@@ -89,8 +94,10 @@ object CampaignMetrics {
             .otherwise(0.0)
         ).alias("total_cpo"),
 
-        approx_count_distinct(col("uid"), 0.05)
-          .alias("unique_users")
+        approx_count_distinct(
+          when(col("event_type") === "impression", col("uid")),
+          0.05
+        ).alias("unique_impression_users")
       )
 
     aggregated
@@ -99,14 +106,14 @@ object CampaignMetrics {
         when(
           col("impressions") > 0,
           col("clicks").cast("double") / col("impressions")
-        ).otherwise(0.0)
+        ).otherwise(lit(null).cast("double"))
       )
       .withColumn(
         "conversion_rate",
         when(
           col("clicks") > 0,
           col("conversions").cast("double") / col("clicks")
-        ).otherwise(0.0)
+        ).otherwise(lit(null).cast("double"))
       )
       .select(
         col("window.start").alias("window_start"),
@@ -117,7 +124,7 @@ object CampaignMetrics {
         col("conversions"),
         col("total_cost"),
         col("total_cpo"),
-        col("unique_users"),
+        col("unique_impression_users"),
         col("ctr"),
         col("conversion_rate")
       )

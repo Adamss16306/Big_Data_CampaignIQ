@@ -90,9 +90,9 @@ object CampaignIQStreaming {
 
     val metricsQuery = metrics
       .writeStream
-      .format("console")
-      .outputMode("update")
-      .option("truncate", "false")
+      .format("parquet")
+      .outputMode("append")
+      .option("path", s"$outputRoot/$source")
       .option(
         "checkpointLocation",
         s"$checkpointRoot/$source-metrics"
@@ -102,6 +102,7 @@ object CampaignIQStreaming {
 
     println(s"CampaignIQ streaming started. Source: $source")
     println("Metrics are grouped into 5-minute event-time windows.")
+    println(s"Finalized metrics are written as Parquet to $outputRoot/$source")
 
     try {
       metricsQuery.awaitTermination()
