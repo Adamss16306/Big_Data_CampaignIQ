@@ -23,6 +23,11 @@ python3 -m venv .venv
 .venv/bin/python -m streamlit run dashboard/app.py
 ```
 
+The dependency lock pins Streamlit 1.55.0 for Safari 18.3 compatibility. Streamlit
+1.68.0 fails before rendering on that browser with `e.keys().toArray is not a
+function`. Install the lockfile when updating an existing environment; refreshing
+the browser alone does not fix the incompatible frontend.
+
 Generate the real analysis exports first using the runbook. Choose MongoDB / Streaming to read C07 snapshots; the dashboard has no mock-data fallback.
 
 ## Validation
