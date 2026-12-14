@@ -1,5 +1,5 @@
-### High clicks low CVR
-GET http://localhost:9200/campaigniq-events/_search
+﻿### High clicks low CVR
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -57,7 +57,7 @@ Content-Type: application/json
 }
 
 ### Low CTR
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -108,7 +108,7 @@ Content-Type: application/json
 }
 
 ### Clicks without conversions
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {

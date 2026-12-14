@@ -1,5 +1,5 @@
-### Campaign impressions
-GET http://localhost:9200/campaigniq-events/_search
+﻿### Campaign impressions
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -24,7 +24,7 @@ Content-Type: application/json
 }
 
 ### First day costly impressions
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -59,7 +59,7 @@ Content-Type: application/json
 }
 
 ### Either campaign
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -85,7 +85,7 @@ Content-Type: application/json
 }
 
 ### Exclude impressions
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -105,7 +105,7 @@ Content-Type: application/json
 }
 
 ### Attributed conversions
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -137,7 +137,7 @@ Content-Type: application/json
 }
 
 ### Contradictory types
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {

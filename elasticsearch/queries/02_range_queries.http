@@ -1,5 +1,5 @@
-### First day
-GET http://localhost:9200/campaigniq-events/_search
+﻿### First day
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -16,7 +16,7 @@ Content-Type: application/json
 }
 
 ### First day seconds
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -33,7 +33,7 @@ Content-Type: application/json
 }
 
 ### Cost threshold
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -49,7 +49,7 @@ Content-Type: application/json
 }
 
 ### CPO threshold
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -65,7 +65,7 @@ Content-Type: application/json
 }
 
 ### Outside timeline
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {

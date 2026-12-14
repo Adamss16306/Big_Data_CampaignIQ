@@ -1,5 +1,5 @@
-### Global rates
-GET http://localhost:9200/campaigniq-events/_search
+﻿### Global rates
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -87,7 +87,7 @@ Content-Type: application/json
 }
 
 ### Campaign rates
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -155,7 +155,7 @@ Content-Type: application/json
 }
 
 ### Zero denominator
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {

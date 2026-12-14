@@ -1,5 +1,5 @@
-### Daily volume
-GET http://localhost:9200/campaigniq-events/_search
+﻿### Daily volume
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -19,7 +19,7 @@ Content-Type: application/json
 }
 
 ### First seven days
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -98,7 +98,7 @@ Content-Type: application/json
 }
 
 ### First hour five minute buckets
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -130,7 +130,7 @@ Content-Type: application/json
 }
 
 ### Seven day intervals
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {

@@ -1,5 +1,5 @@
-### Default unique users
-GET http://localhost:9200/campaigniq-events/_search
+﻿### Default unique users
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -15,7 +15,7 @@ Content-Type: application/json
 }
 
 ### Precision comparison
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -55,29 +55,31 @@ Content-Type: application/json
   }
 }
 
-### Exact count for sample only
-GET http://localhost:9200/campaigniq-events/_search?filter_path=took,timed_out,_shards,aggregations.all_users.sum_other_doc_count,aggregations.all_users.doc_count_error_upper_bound,aggregations.exact_unique_users
+### Exact unique users - composite pagination
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
   "size": 0,
   "aggs": {
     "all_users": {
-      "terms": {
-        "field": "uid",
-        "size": 15000
-      }
-    },
-    "exact_unique_users": {
-      "stats_bucket": {
-        "buckets_path": "all_users>_count"
+      "composite": {
+        "size": 1000,
+        "sources": [
+          {
+            "uid": {
+              "terms": {
+                "field": "uid"
+              }
+            }
+          }
+        ]
       }
     }
   }
 }
-
 ### Campaign reach
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
@@ -116,7 +118,7 @@ Content-Type: application/json
 }
 
 ### Users by event type
-GET http://localhost:9200/campaigniq-events/_search
+GET http://localhost:9200/campaigniq-events-demo/_search
 Content-Type: application/json
 
 {
