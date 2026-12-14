@@ -7,7 +7,7 @@ scalaVersion := "2.13.16"
 libraryDependencies +=
   "org.apache.spark" %% "spark-sql" % "4.0.1"
 
-libraryDependencies += "org.apache.kafka" % "kafka-clients" % "4.0.1"
+libraryDependencies += "org.apache.kafka" % "kafka-clients" % "3.9.1"
 // C06 uses the Java driver to store exported batch JSON; no Spark-MongoDB connector.
 libraryDependencies += "org.mongodb" % "mongodb-driver-sync" % "5.1.4"
 
@@ -24,3 +24,7 @@ Compile / run / javaOptions ++= Seq(
 
 Test / run / fork := true
 Test / run / javaOptions ++= (Compile / run / javaOptions).value
+
+// Preserve the streaming connector and focused tests from Shahd.
+libraryDependencies += "org.apache.spark" %% "spark-sql-kafka-0-10" % "4.0.1"
+libraryDependencies += "org.scalatest" %% "scalatest-funsuite" % "3.2.19" % Test
