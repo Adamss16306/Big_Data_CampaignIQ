@@ -30,6 +30,7 @@ object CampaignMetrics {
         col("event_time").isNotNull &&
         col("event_time_seconds").isNotNull &&
         (col("event_time_seconds") >= 0) &&
+        (unix_seconds(col("event_time")) === col("event_time_seconds")) &&
         col("uid").isNotNull &&
         (length(trim(col("uid"))) > 0) &&
         col("campaign").isNotNull &&
@@ -69,6 +70,8 @@ object CampaignMetrics {
         col("campaign")
       )
       .agg(
+        max(col("event_time_seconds")).alias("observed_through_seconds"),
+        max(when(col("event_type") === "impression", col("event_time_seconds"))).alias("last_impression_seconds"),
         sum(
           when(col("event_type") === "impression", 1L)
             .otherwise(0L)
@@ -119,6 +122,8 @@ object CampaignMetrics {
         col("window.start").alias("window_start"),
         col("window.end").alias("window_end"),
         col("campaign"),
+        col("observed_through_seconds"),
+        col("last_impression_seconds"),
         col("impressions"),
         col("clicks"),
         col("conversions"),

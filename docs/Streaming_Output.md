@@ -1,6 +1,6 @@
 # Streaming metrics output
 
-`CampaignIQStreaming` writes finalized five-minute campaign windows to a durable
+With `STREAM_SINK=parquet`, `CampaignIQStreaming` writes finalized five-minute campaign windows to a durable
 Parquet dataset. The default path is `output/metrics/<source>`; set
 `STREAM_OUTPUT_PATH` to choose another root. Metrics use append mode and are
 published after the ten-minute event-time watermark closes a window. The
@@ -25,5 +25,7 @@ sbt "runMain CampaignIQStreaming"
 ```
 
 The output can be read by Spark with `spark.read.parquet("output/metrics/file")`.
-This is the durable interim integration; a MongoDB sink is not configured in
-this repository.
+Kafka now defaults to the MongoDB sink, which writes live window updates and
+refreshes alerts for the dashboard. File mode retains the Parquet default.
+See [Live pipeline setup and validation](Live_Pipeline.md) for namespace,
+checkpoint, MongoDB and end-to-end test configuration.

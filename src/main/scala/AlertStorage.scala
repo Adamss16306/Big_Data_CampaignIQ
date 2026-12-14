@@ -32,7 +32,7 @@ object AlertStorage {
     } finally client.close()
   }
 
-  /** Campaign-level totals across stored C07 windows. Window ends conservatively bound the last impression time. */
+  /** Campaign totals; exact last-impression time when available, conservative window-end fallback for legacy rows. */
   def streamingCampaigns(spark: SparkSession, datasetId: String, config: MongoConfig): DataFrame = {
     require(datasetId.trim.nonEmpty)
     val client = MongoClients.create(config.uri)
@@ -40,7 +40,8 @@ object AlertStorage {
       val group = Document.parse("""{"$group":{"_id":"$campaign",
         "impressions":{"$sum":"$impressions"},"clicks":{"$sum":"$clicks"},
         "conversions":{"$sum":"$conversions"},"total_cost":{"$sum":"$total_cost"},
-        "last_impression_seconds":{"$max":{"$cond":[{"$gt":["$impressions",0]},"$window_end_seconds",null]}}}}""")
+        "last_impression_seconds":{"$max":{"$cond":[{"$gt":["$impressions",0]},
+          {"$ifNull":["$last_impression_seconds","$window_end_seconds"]},null]}}}}""")
       val pipeline = List[Bson](new Document("$match", new Document("dataset_id", datasetId).append("source", "streaming")), group)
       val cursor = client.getDatabase(config.database).getCollection("streaming_metrics")
         .aggregate(pipeline.asJava).allowDiskUse(true).iterator()

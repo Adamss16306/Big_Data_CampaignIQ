@@ -97,4 +97,12 @@ class CampaignMetricsSpec extends AnyFunSuite with BeforeAndAfterAll {
     assert(clickOnly.getAs[java.lang.Double]("ctr") == null)
     assert(clickOnly.getAs[Double]("conversion_rate") == 0.0)
   }
+
+  test("rejects disagreement between timestamp and observation seconds") {
+    val record = json("inconsistent-time", "impression", 1, "u", cost = "0.1")
+      .replace("\"event_time_seconds\":1", "\"event_time_seconds\":2")
+    val (valid, invalid) = parse(Seq(record))
+    assert(valid.count() == 0)
+    assert(invalid.count() == 1)
+  }
 }

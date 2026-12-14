@@ -34,3 +34,9 @@ TEST_MONGO=true MONGO_URI=mongodb://localhost:27018 .venv/bin/python scripts/val
 ```
 
 The suite regenerates local exports and uses fresh test databases. Live Kafka/platform integration is outside this validation.
+
+# Live integration
+
+For Kafka → Spark → MongoDB → alerts → Streamlit setup and real-broker checks,
+see [the live pipeline guide](docs/Live_Pipeline.md). Kafka processing defaults
+to MongoDB and requires an explicit `STREAM_DATASET_ID` tied to its checkpoint.

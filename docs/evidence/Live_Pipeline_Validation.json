@@ -1,0 +1,173 @@
+{
+  "status": "passed",
+  "topic": "campaigniq-live-test-86d4e6a62e",
+  "database": "campaigniq_live_test_86d4e6a62e",
+  "namespace": "live-86d4e6a62e",
+  "input_sha256": "f8098fff38c2d005433c9348ef557b31c4324b5ee81ba7cbc33d929b25ede629",
+  "partitions": 3,
+  "stages": [
+    {
+      "name": "first",
+      "events": 7066,
+      "windows": 5209,
+      "alerts": 1710
+    },
+    {
+      "name": "second",
+      "events": 14132,
+      "windows": 10414,
+      "alerts": 1911
+    }
+  ],
+  "restart_unchanged": true,
+  "late_rows_dropped": 1,
+  "dashboard_refresh": true,
+  "dashboard_campaign_filter": true,
+  "dashboard_read_only": true,
+  "active_alert_evaluations": 42,
+  "date": "2026-12-14",
+  "tested_base_revision": "9bdc570a428fb1099a4a1c747cc3c1bb6889c998",
+  "kafka_version": "4.0.1",
+  "regression_status": "passed",
+  "regression_stages": [
+    {
+      "name": "build_and_real_exports",
+      "exit_code": 0,
+      "elapsed_seconds": 22.514,
+      "checks": []
+    },
+    {
+      "name": "analytics_oracle",
+      "exit_code": 0,
+      "elapsed_seconds": 0.316,
+      "checks": []
+    },
+    {
+      "name": "alert_oracle",
+      "exit_code": 0,
+      "elapsed_seconds": 0.088,
+      "checks": []
+    },
+    {
+      "name": "mongodb_batch_documents",
+      "exit_code": 0,
+      "elapsed_seconds": 8.331,
+      "checks": [
+        "PASS historical_metrics: 637 real batch documents match after two imports",
+        "PASS window_metrics: 10414 real batch documents match after two imports",
+        "PASS benchmark_counts: 637 real batch documents match after two imports",
+        "PASS benchmark_trials: 6 real batch documents match after two imports",
+        "PASS C06: real batch storage, indexes and empty future-feature collections",
+        "PASS incomplete historical_metrics export rejected before writes; all collections unchanged",
+        "PASS incomplete window_metrics export rejected before writes; all collections unchanged",
+        "PASS incomplete benchmark_counts export rejected before writes; all collections unchanged",
+        "PASS incomplete benchmark_trials export rejected before writes; all collections unchanged"
+      ]
+    },
+    {
+      "name": "streaming_retries_and_checkpoint",
+      "exit_code": 0,
+      "elapsed_seconds": 16.226,
+      "checks": [
+        "PASS real-window batch retries, updated snapshots, stale-batch rejection, empty batch and null rates",
+        "PASS input rejection without writes and native Spark window.start/end normalization",
+        "PASS Structured Streaming foreachBatch, HLL snapshots and checkpoint restart: 10414 windows match real-data batch reference"
+      ]
+    },
+    {
+      "name": "alert_lifecycle_and_streaming",
+      "exit_code": 0,
+      "elapsed_seconds": 13.035,
+      "checks": [
+        "PASS real-data threshold boundaries, minimum-count eligibility, null rates and delayed-conversion pending states",
+        "PASS MongoDB retry idempotence, active-to-clear replacement and stale-cutoff rejection",
+        "PASS real C07 MongoDB windows -> campaign aggregation -> C08 evaluations and empty-source handling"
+      ]
+    },
+    {
+      "name": "dashboard_exports",
+      "exit_code": 0,
+      "elapsed_seconds": 2.369,
+      "checks": [
+        "PASS real-data calculations, dataset/source isolation, complete-window filtering, non-additive audiences, duplicate and row-limit guards",
+        "PASS real dashboard KPIs, campaign/time filters, details, comparisons, alert states, benchmark run/campaign filters and honest empty/streaming states"
+      ]
+    },
+    {
+      "name": "chart_payloads",
+      "exit_code": 0,
+      "elapsed_seconds": 1.527,
+      "checks": [
+        "PASS actual Arrow/Vega chart payloads: 56 observed daily periods, raw-event counts, weighted rates, missing periods, campaign/hour/time filters and detail CVR null denominators",
+        "PASS benchmark chart uses every recorded trial, correct runtime units and algorithm identity"
+      ]
+    },
+    {
+      "name": "dashboard_mongodb",
+      "exit_code": 0,
+      "elapsed_seconds": 36.599,
+      "checks": [
+        "PASS MongoDB read-only fingerprints for every analytics collection",
+        "PASS MongoDB historical metrics, genuine C07/C08 results, manual refresh after real writes, auto-refresh toggle, non-additive streaming audiences, alert isolation and benchmarks",
+        "PASS streaming-only database and safe unavailable-server state without fabricated fallback data"
+      ]
+    }
+  ],
+  "source_sha256": "e3665596da98f28d3f466c18e9ed5d122670495e0fbe2c508f25dd39745d0971",
+  "source_files": {
+    ".streamlit/config.toml": "26950c5ba72a6d78255e9d65e2a70f12867bced4f63d859dcd5be30e58537823",
+    "build.sbt": "ff2425a23cd83cfb228f4a328a950a5fe8c7c3c83870e68a85ec25da75137b97",
+    "dashboard/app.py": "77f9025714be6accc7bf003c6f63c54181c0f298f217d08019c462df80385c7b",
+    "dashboard/data.py": "44c560fcc0ce789ac8756b62d16a02edda7b3fd4c5ea5a15ac7cdba670442a4d",
+    "dashboard/requirements.lock.txt": "0de0bde0da427db9725ec11b6c4c81a916bf3d0f91d8e949f8916cb075526753",
+    "project/build.properties": "bc2e83307ba4a40cb286711cee6f644d9bca62ab2d791053000c7c9ce7a82bb2",
+    "scripts/test_dashboard.py": "f84b17c36e98eb2162f4394d682ab91b907b3ebd31aa96749744c114ccbb7f0a",
+    "scripts/test_dashboard_mongo.py": "e7f767682ed638cfb421085fe9656751d0becd6b47d20f66cd872c2713afc3f5",
+    "scripts/test_live_pipeline.py": "7556fde0168c32ee7c12152c621da3dbd3623cc2c8ba7242af6fb46a82400994",
+    "scripts/validate_alerts.py": "9541f622a724cae0c7d5b93bd2e51e696474b05b26ce60cdfe25eec1f4c44bbc",
+    "scripts/validate_analytics.py": "b743f29482639baf479ddccb47b1338f142efe79229df02295aa1c58c28ea7f8",
+    "scripts/validate_dashboard_charts.py": "e89b9cc93fa64ae31d84f974efd9544489ad775a918a489f29f59ebffcb33ba8",
+    "scripts/validate_project.py": "fbb2a340b722914cf962eb2495a054d345aae885acb10deb7e47fb0d312da50a",
+    "src/main/scala/AlertRules.scala": "45479146da62a2a988de6fcf80736d34e1d5eb3f7d513c9dd3e75695fc674188",
+    "src/main/scala/AlertStorage.scala": "0c4b71d58e14df334e7e609d20bed4f71ce94dac21a35a69aabb199e572d19c8",
+    "src/main/scala/CampaignAnalytics.scala": "c4626ee9bd71d6c4b8ced7691ffb0cd6dded46a05a26088c8af849ed425a5b76",
+    "src/main/scala/CampaignEventSchema.scala": "b0c15f3a96a425d4a541bf2097a35d0efcb5648c41c71483ed055d3522f17971",
+    "src/main/scala/CampaignIQBatchComparison.scala": "945bd1c1df2b83b278d620bd7a528c67f58dc497f2b1e36f00ac909581385996",
+    "src/main/scala/CampaignIQStreaming.scala": "eb04b3b0c695469d0f423e1f0907e0d14233599c1877a27e7c65842632d5b11f",
+    "src/main/scala/CampaignMetrics.scala": "21c031f95997bed9c31e1c4561f5cc03b4d51c9c7b3cc2a54ed82879df4dd3c7",
+    "src/main/scala/CriteoSchema.scala": "51c0f993187726349dc2c4b60a527f3cd0d80731242fea387e70e5114ead2755",
+    "src/main/scala/DatasetCleaner.scala": "7a8ad06c84b69089d5863ebe358ff8f1b47c6dfec6137665fb50d5876c278adf",
+    "src/main/scala/DatasetExplorer.scala": "d9b7425e4e3b9e53d2219de0cd211c7bba5ae085454266dddab9e8f4d3a84351",
+    "src/main/scala/DatasetSampler.scala": "7e0c677ea45a1b23fe3c3ffdf2d37874552a969e5e1b66ea3e8b33f1581f5f7f",
+    "src/main/scala/DistinctBenchmark.scala": "ce26ec30479024b8f52ecfb1954707b8443ee204c96c18dbfecf310371662a9f",
+    "src/main/scala/EventTransformer.scala": "78e9acc40d3eaf7e6e0f95a14b2277fa6a32c1a16d782b931d708bc2b9265f22",
+    "src/main/scala/KafkaEventProducer.scala": "a08397ce2ab428ce42d3db559aea3c90e11951bdd32af0f45f09e4392569e560",
+    "src/main/scala/KafkaEventValidator.scala": "fa42f1a3cfcd99e3badba81318c7391b74d75309399d157f4308a9e2e40b19d6",
+    "src/main/scala/LivePipelineSink.scala": "3d8e2cb619e153095b5c4b8141acdc6330aca60ac0bd9e0187971256cf0e7541",
+    "src/main/scala/MongoStorage.scala": "096710fd1f5a704c6fa4c98e91b20c4716a85b2be257c68dffd948e7eba38720",
+    "src/main/scala/SparkMongoSink.scala": "9e9be478a08fdec4def47f1c4dbab616de69f6abae1aee1028353c65809775cd",
+    "src/test/scala/AlertChecks.scala": "46f0b9476af3d1614366d30c5ad7e199acf492e64a819e0ec877038f86df1956",
+    "src/test/scala/CampaignMetricsSpec.scala": "aa6a7df3ea8aa9eb90c9b18951b35872f9a78d85448ae5eac43e7f0de44197c6",
+    "src/test/scala/LivePipelineReference.scala": "68342cd732534174afff1a92c11885469450758fe07ce02bfa30059ef4df93d7",
+    "src/test/scala/MongoBatchChecks.scala": "e5e2cb00f984474509c8002db8b0e29ee7099405c77f875d9a3ff54fa7a361b2",
+    "src/test/scala/SparkMongoSinkChecks.scala": "18e619c90cc7c4384d9bbf2d22094b33dd4cda4a20a0fbba40bee72d1b00d6c9"
+  },
+  "versions": {
+    "streamlit": "1.68.0",
+    "pandas": "2.3.3",
+    "altair": "6.4.0",
+    "pymongo": "4.20.2",
+    "pyarrow": "26.0.1",
+    "mongodb": "8.2.9"
+  },
+  "unit_tests": 3,
+  "checkpoint_mismatch_rejected": true,
+  "hll_and_rates_match_batch_reference": true,
+  "limitations": [
+    "Bounded AvailableNow catch-up with a 100000-offset cap, not a throughput benchmark.",
+    "Three partitions and two chronological real-data chunks were used; arbitrary partition skew can exceed the event-time watermark.",
+    "Dashboard validation used native Streamlit AppTest, including manual refresh, campaign filtering and alerts; no new browser screenshot review.",
+    "Local Kafka distribution and MongoDB services were tested; Docker Compose and production deployment were not exercised.",
+    "MongoDB updates are retry-safe per document, not a whole-batch transaction."
+  ]
+}

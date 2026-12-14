@@ -39,6 +39,8 @@ object MongoStorage {
         if (name.endsWith("metrics") && name != "historical_metrics")
           collection.createIndex(new Document("dataset_id", 1).append("window_start_seconds", 1))
         if (name == "alerts") collection.createIndex(new Document("dataset_id", 1).append("active", 1))
+        if (name == "streaming_metrics") collection.createIndex(new Document("dataset_id", 1)
+          .append("source", 1).append("observed_through_seconds", -1))
       }
     } finally client.close()
   }

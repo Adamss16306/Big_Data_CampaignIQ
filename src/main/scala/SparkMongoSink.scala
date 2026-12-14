@@ -44,7 +44,8 @@ object SparkMongoSink {
     }
     val canonical = timed.select((Seq(col("campaign")) ++
       Seq("window_start_seconds", "window_end_seconds").map(c => col(c).cast("long").as(c)) ++
-      counts.map(c => col(c).cast("long").as(c)) ++ Seq(col("total_cost").cast("double"))): _*)
+      counts.map(c => col(c).cast("long").as(c)) ++ Seq(col("total_cost").cast("double")) ++
+      Seq("observed_through_seconds", "last_impression_seconds").filter(timed.columns.contains).map(col)): _*)
     CampaignAnalytics.withRates(canonical)
       .withColumn("dataset_id", lit(datasetId)).withColumn("source", lit("streaming"))
       .withColumn("unique_users_method", lit(uniqueUsersMethod))
