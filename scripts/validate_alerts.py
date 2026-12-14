@@ -1,18 +1,23 @@
 """Independent rule oracle using only the shared real events and Python standard library."""
+import argparse
 import collections
 import json
 import hashlib
 from pathlib import Path
 
-events = [json.loads(line) for line in Path('dataset/campaign_events.jsonl').read_text().splitlines()]
+parser = argparse.ArgumentParser()
+parser.add_argument('--events', type=Path, default=Path('dataset/campaign_events_demo.jsonl'))
+parser.add_argument('--output', type=Path, default=Path('analytics-output'))
+options = parser.parse_args()
+events = [json.loads(line) for line in options.events.read_text().splitlines()]
 by_campaign = collections.defaultdict(list)
 for event in events:
     by_campaign[event['campaign']].append(event)
 cutoff = max(e['event_time_seconds'] for e in events)
-alerts = [json.loads(line) for part in Path('analytics-output/alerts').glob('part-*.json') for line in part.read_text().splitlines()]
+alerts = [json.loads(line) for part in (options.output / 'alerts').glob('part-*.json') for line in part.read_text().splitlines()]
 assert len(alerts) == len(by_campaign) * 3
 assert len({(r['campaign'], r['rule']) for r in alerts}) == len(alerts)
-dataset = hashlib.sha256(Path('dataset/campaign_events.jsonl').read_bytes()).hexdigest()
+dataset = hashlib.sha256(options.events.read_bytes()).hexdigest()
 assert {r['campaign'] for r in alerts} == set(by_campaign)
 assert all(r['dataset_id'] == dataset and r['source'] == 'historical' for r in alerts)
 for row in alerts:

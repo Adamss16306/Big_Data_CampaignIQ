@@ -66,7 +66,7 @@ object GenerateAlerts {
     require(args.length < 3 || args(2) == "--store", "Third argument must be --store")
     val spark = CampaignAnalytics.session("CampaignIQ - Rule-based Alerts")
     try {
-      val path = args.headOption.getOrElse("dataset/campaign_events.jsonl")
+      val path = args.headOption.getOrElse("dataset/campaign_events_demo.jsonl")
       val output = args.lift(1).getOrElse("analytics-output")
       val events = CampaignAnalytics.readEvents(spark, path)
       val cutoff = events.agg(max("event_time_seconds")).first().getLong(0)

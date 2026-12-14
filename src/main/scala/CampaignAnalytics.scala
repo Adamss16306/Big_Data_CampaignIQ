@@ -94,7 +94,7 @@ object CampaignAnalytics {
 object HistoricalAnalysis {
   def main(args: Array[String]): Unit = {
     require(args.length <= 2, "Usage: HistoricalAnalysis [events.jsonl] [output-directory]")
-    val input = args.headOption.getOrElse("dataset/campaign_events.jsonl")
+    val input = args.headOption.getOrElse("dataset/campaign_events_demo.jsonl")
     val output = args.lift(1).getOrElse("analytics-output")
     val spark = CampaignAnalytics.session("CampaignIQ - Historical Analysis")
     try {

@@ -99,10 +99,10 @@ def main():
         return output
     python = sys.executable
     try:
-        stage('build_and_real_exports', sbt_command + ['compile', 'Test / compile', 'runMain HistoricalAnalysis',
-                                                       'runMain DistinctBenchmark', 'runMain GenerateAlerts'])
-        report['analytics'] = json.loads(stage('analytics_oracle', [python,'scripts/validate_analytics.py']))
-        report['alerts'] = json.loads(stage('alert_oracle', [python,'scripts/validate_alerts.py']))
+        stage('build_and_real_exports', sbt_command + ['compile', 'Test / compile', 'runMain HistoricalAnalysis dataset/campaign_events.jsonl',
+                                                       'runMain DistinctBenchmark dataset/campaign_events.jsonl', 'runMain GenerateAlerts dataset/campaign_events.jsonl'])
+        report['analytics'] = json.loads(stage('analytics_oracle', [python,'scripts/validate_analytics.py','--events','dataset/campaign_events.jsonl','--sample','dataset/criteo_sample.tsv']))
+        report['alerts'] = json.loads(stage('alert_oracle', [python,'scripts/validate_alerts.py','--events','dataset/campaign_events.jsonl']))
         stage('mongodb_batch_documents', sbt_command + ['Test / runMain MongoBatchChecks'], databases['batch'])
         stage('streaming_retries_and_checkpoint', sbt_command + ['Test / runMain SparkMongoSinkChecks'], databases['stream'])
         stage('alert_lifecycle_and_streaming', sbt_command + ['Test / runMain AlertChecks'], databases['alerts'])

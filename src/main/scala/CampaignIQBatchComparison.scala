@@ -15,7 +15,7 @@ object CampaignIQBatchComparison {
     spark.sparkContext.setLogLevel("WARN")
 
     val inputPath = args.headOption
-      .getOrElse("dataset/campaign_events.jsonl")
+      .getOrElse("dataset/campaign_events_demo.jsonl")
 
     println("======================================")
     println("CampaignIQ Batch Processing")

@@ -105,7 +105,7 @@ def validate(root, events_path, sample_path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=Path("analytics-output"))
-    parser.add_argument("--events", type=Path, default=Path("dataset/campaign_events.jsonl"))
-    parser.add_argument("--sample", type=Path, default=Path("dataset/criteo_sample.tsv"))
+    parser.add_argument("--events", type=Path, default=Path("dataset/campaign_events_demo.jsonl"))
+    parser.add_argument("--sample", type=Path, default=Path("dataset/criteo_demo.tsv"))
     options = parser.parse_args()
     print(json.dumps(validate(options.output, options.events, options.sample), indent=2))

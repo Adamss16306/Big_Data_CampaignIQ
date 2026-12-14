@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "campaigns": 672,
+  "evaluations": 2016,
+  "active_rules": {
+    "low_ctr": 30,
+    "clicks_without_conversions": 80,
+    "low_observed_cvr": 138
+  },
+  "checks": "Every exported alert state, count eligibility, delay readiness, threshold value and active flag matches the independent real-event oracle"
+}

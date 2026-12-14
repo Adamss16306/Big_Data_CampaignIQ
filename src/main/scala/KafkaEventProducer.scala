@@ -14,7 +14,7 @@ object KafkaEventProducer {
 
     val inputPath = args.headOption
       .orElse(sys.env.get("CRITEO_EVENTS_PATH"))
-      .getOrElse("dataset/campaign_events.jsonl")
+      .getOrElse("dataset/campaign_events_demo.jsonl")
 
     val bootstrapServers = sys.env.getOrElse(
       "KAFKA_BOOTSTRAP_SERVERS", "localhost:9092"

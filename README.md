@@ -15,6 +15,13 @@ Use Java 21 and sbt. The shared real dataset is included. C06 can import the gen
 
 Current branch scope is C01–C10. [C07 Spark–MongoDB sink and hookup instructions](docs/C07_Spark_MongoDB_Integration.md) include real-data retry and checkpoint-restart tests. [C08 rule-based alerts](docs/C08_Rule_Based_Alerts.md) support historical data and stored streaming metrics; [C09 Streamlit dashboard](docs/C09_Streamlit_Dashboard.md) displays the real historical, streaming, alert and benchmark results.
 
+## Active project dataset
+
+Project entry points now use Adam's final demo dataset: `dataset/criteo_demo.tsv`
+(63,222 cleaned records) and `dataset/campaign_events_demo.jsonl` (90,000 events).
+The older 10,000-record files are retained only as explicit regression fixtures.
+[Demo integration and isolated replay setup](docs/Demo_Dataset_Integration.md).
+
 ## Dashboard
 
 ```sh

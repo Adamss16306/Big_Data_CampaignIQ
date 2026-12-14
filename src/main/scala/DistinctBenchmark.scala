@@ -12,7 +12,7 @@ object DistinctBenchmark {
 
   def main(args: Array[String]): Unit = {
     require(args.length <= 4, "Usage: DistinctBenchmark [events.jsonl] [output-directory] [repeats>=2] [rsd]")
-    val input = args.headOption.getOrElse("dataset/campaign_events.jsonl")
+    val input = args.headOption.getOrElse("dataset/campaign_events_demo.jsonl")
     val output = args.lift(1).getOrElse("analytics-output")
     val repeats = args.lift(2).map(_.toInt).getOrElse(3)
     val rsd = args.lift(3).map(_.toDouble).getOrElse(.05)
