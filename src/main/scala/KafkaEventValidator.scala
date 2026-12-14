@@ -18,7 +18,7 @@ object KafkaEventValidator {
     /* Load validation configuration */
     val inputPath = sys.env.getOrElse(
       "CRITEO_EVENTS_PATH",
-      "dataset/campaign_events.jsonl"
+      "dataset/campaign_events_demo.jsonl"
     )
 
     val bootstrapServers = sys.env.getOrElse(

@@ -36,10 +36,19 @@ object EventTransformer {
       /* Getting input and output paths */
       val inputPath = args.headOption
         .orElse(sys.env.get("CRITEO_EVENT_INPUT_PATH"))
-        .getOrElse("dataset/criteo_sample.tsv")
+        .getOrElse("dataset/criteo_demo.tsv")
 
-      val outputPath = Paths.get("dataset/campaign_events.jsonl")
-      val tempPath = Paths.get("dataset/campaign_events_temp")
+      /* Defining configurable output paths */
+      val outputPath = Paths.get(
+        sys.env.getOrElse(
+          "CRITEO_EVENT_OUTPUT_PATH",
+          "dataset/campaign_events_demo.jsonl"
+        )
+      )
+
+      val tempPath = outputPath.resolveSibling(
+        outputPath.getFileName.toString + "_temp"
+      )
 
       println(s"Input Dataset: $inputPath")
 

@@ -1,0 +1,8 @@
+Streaming namespace: criteo-demo-90000-v1
+Auto-refresh impressions: 3,471 -> 3,828
+Historical totals verified: [ '63,222', '23,516', '3,262' ]
+PASS Campaign details
+PASS Compare campaigns
+PASS Alerts
+PASS Benchmarks
+PASS new demo dataset, all views, automatic refresh, no JS errors

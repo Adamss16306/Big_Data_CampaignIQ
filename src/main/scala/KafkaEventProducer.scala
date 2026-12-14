@@ -14,7 +14,7 @@ object KafkaEventProducer {
 
     val inputPath = args.headOption
       .orElse(sys.env.get("CRITEO_EVENTS_PATH"))
-      .getOrElse("dataset/campaign_events.jsonl")
+      .getOrElse("dataset/campaign_events_demo.jsonl")
 
     val bootstrapServers = sys.env.getOrElse(
       "KAFKA_BOOTSTRAP_SERVERS", "localhost:9092"
@@ -73,13 +73,23 @@ object KafkaEventProducer {
       /* Read and publish JSON events */
 
       Using.resource(Source.fromFile(inputPath, "UTF-8")) { source =>
+
+        /* Validate replay input */
+
+        val events = source.getLines()
+          .filter(_.trim.nonEmpty)
+          .take(maxEvents)
+
+        require(
+          events.hasNext,
+          s"Input file contains no non-empty events: $inputPath"
+        )
+
         /* Initialize replay timing */
 
         var nextSendTime = System.nanoTime()
-        source.getLines()
-          .filter(_.trim.nonEmpty)
-          .take(maxEvents)
-          .foreach { event =>
+
+        events.foreach { event =>
             /* Control event publishing rate */
 
             if (replayEnabled) {

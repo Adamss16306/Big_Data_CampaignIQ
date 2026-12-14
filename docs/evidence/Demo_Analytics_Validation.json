@@ -1,0 +1,17 @@
+{
+  "dataset_id": "0f7d6384aba983e48f10e563ee92abf5af38ccb03ea93890abae0344fa88bb7e",
+  "events": 90000,
+  "sample_rows": 63222,
+  "campaigns": 672,
+  "windows": 64024,
+  "impression": 63222,
+  "click": 23516,
+  "conversion": 3262,
+  "mean_relative_error": 0.021974272248441173,
+  "max_relative_error": 0.2,
+  "median_ms": {
+    "exact": 98.984291,
+    "hll": 104.570459
+  },
+  "checks": "PASS: TSV counts, every campaign/window metric, rankings, null rates, exact/HLL comparison and trial provenance"
+}
