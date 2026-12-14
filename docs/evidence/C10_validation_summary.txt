@@ -1,0 +1,29 @@
+C10 completed 2026-12-10T11:19:00.609474+00:00
+Source SHA-256: f78b7c233132b21b2149d6b788d3301a49a3422bfcf46d49f3574aefaa1878ee
+PASS build_and_real_exports (26.157 seconds)
+PASS analytics_oracle (0.343 seconds)
+PASS alert_oracle (0.132 seconds)
+PASS mongodb_batch_documents (7.757 seconds)
+  PASS historical_metrics: 637 real batch documents match after two imports
+  PASS window_metrics: 10414 real batch documents match after two imports
+  PASS benchmark_counts: 637 real batch documents match after two imports
+  PASS benchmark_trials: 6 real batch documents match after two imports
+  PASS C06: real batch storage, indexes and empty future-feature collections
+PASS streaming_retries_and_checkpoint (16.353 seconds)
+  PASS real-window batch retries, updated snapshots, stale-batch rejection, empty batch and null rates
+  PASS input rejection without writes and native Spark window.start/end normalization
+  PASS Structured Streaming foreachBatch, HLL snapshots and checkpoint restart: 10414 windows match real-data batch reference
+PASS alert_lifecycle_and_streaming (13.295 seconds)
+  PASS real-data threshold boundaries, minimum-count eligibility, null rates and delayed-conversion pending states
+  PASS MongoDB retry idempotence, active-to-clear replacement and stale-cutoff rejection
+  PASS real C07 MongoDB windows -> campaign aggregation -> C08 evaluations and empty-source handling
+PASS dashboard_exports (2.407 seconds)
+  PASS real-data calculations, dataset/source isolation, complete-window filtering, non-additive audiences, duplicate and row-limit guards
+  PASS real dashboard KPIs, campaign/time filters, details, comparisons, alert states, benchmark run/campaign filters and honest empty/streaming states
+PASS chart_payloads (1.595 seconds)
+  PASS actual Arrow/Vega chart payloads: 56 observed daily periods, raw-event counts, weighted rates, missing periods, campaign/hour/time filters and detail CVR null denominators
+  PASS benchmark chart uses every recorded trial, correct runtime units and algorithm identity
+PASS dashboard_mongodb (38.31 seconds)
+  PASS MongoDB read-only fingerprints for every analytics collection
+  PASS MongoDB historical metrics, genuine C07/C08 results, manual refresh after real writes, auto-refresh toggle, non-additive streaming audiences, alert isolation and benchmarks
+  PASS streaming-only database and safe unavailable-server state without fabricated fallback data
