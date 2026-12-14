@@ -52,3 +52,10 @@ The suite regenerates local exports and uses fresh test databases. Live Kafka/pl
 For Kafka → Spark → MongoDB → alerts → Streamlit setup and real-broker checks,
 see [the live pipeline guide](docs/Live_Pipeline.md). Kafka processing defaults
 to MongoDB and requires an explicit `STREAM_DATASET_ID` tied to its checkpoint.
+
+## Information Retrieval (IR) Extension
+
+CampaignIQ includes an independent Elasticsearch extension for the Information Retrieval course, while preserving the original MongoDB-based Big Data pipeline.
+
+- [Elasticsearch Setup and Usage Guide](docs/README_IR.md)
+- [E07 — Elasticsearch Documentation Report](docs/E07_Elasticsearch_Documentation_Report.md)

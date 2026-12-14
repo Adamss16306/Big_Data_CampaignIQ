@@ -1,0 +1,22 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "1s"
+  },
+  "mappings": {
+    "_meta": {
+      "description": "Stores exact and HyperLogLog++ distinct user counts and approximation errors per campaign."
+    },
+    "dynamic": "strict",
+    "properties": {
+      "dataset_id": { "type": "keyword" },
+      "run_id": { "type": "keyword" },
+      "campaign": { "type": "keyword" },
+      "exact_users": { "type": "long" },
+      "approx_users": { "type": "long" },
+      "relative_error": { "type": "double" },
+      "rsd": { "type": "double" }
+    }
+  }
+}

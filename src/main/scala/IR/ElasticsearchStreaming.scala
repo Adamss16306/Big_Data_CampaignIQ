@@ -172,6 +172,14 @@ object ElasticsearchStreaming {
                 config,
                 Some(batchId)
               )
+              /* Evaluate and persist streaming alerts */
+
+              ElasticsearchStreamingAlerts.evaluateAndStore(
+                spark,
+                datasetId,
+                index,
+                config
+              )
             }
 
             println(

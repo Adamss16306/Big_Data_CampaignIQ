@@ -1,0 +1,30 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "1s"
+  },
+  "mappings": {
+    "_meta": {
+      "description": "Stores execution time, CPU, JVM heap and garbage collection measurements for distinct counting benchmark trials."
+    },
+    "dynamic": "strict",
+    "properties": {
+      "dataset_id": { "type": "keyword" },
+      "run_id": { "type": "keyword" },
+      "algorithm": { "type": "keyword" },
+      "trial": { "type": "integer" },
+      "elapsed_ms": { "type": "double" },
+      "process_cpu_ms": { "type": "double" },
+      "heap_used_after_bytes": { "type": "long" },
+      "gc_time_ms": { "type": "long" },
+      "input_rows": { "type": "long" },
+      "input_partitions": { "type": "integer" },
+      "rsd": { "type": "double" },
+      "spark_version": { "type": "keyword" },
+      "java_version": { "type": "keyword" },
+      "spark_master": { "type": "keyword" },
+      "shuffle_partitions": { "type": "integer" }
+    }
+  }
+}
