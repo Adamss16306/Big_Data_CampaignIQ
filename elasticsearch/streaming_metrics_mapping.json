@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "1s"
+  },
+  "mappings": {
+    "_meta": {
+      "description": "Stores real-time campaign metrics from Spark Streaming in 5-minute windows."
+    },
+    "dynamic": "strict",
+    "properties": {
+      "dataset_id": { "type": "keyword" },
+      "source": { "type": "keyword" },
+      "campaign": { "type": "keyword" },
+      "window_start": {
+        "type": "date",
+        "format": "strict_date_optional_time"
+      },
+      "window_end": {
+        "type": "date",
+        "format": "strict_date_optional_time"
+      },
+      "window_start_seconds": { "type": "long" },
+      "window_end_seconds": { "type": "long" },
+      "observed_through_seconds": { "type": "long" },
+      "last_impression_seconds": { "type": "long" },
+      "impressions": { "type": "long" },
+      "clicks": { "type": "long" },
+      "conversions": { "type": "long" },
+      "total_cost": { "type": "double" },
+      "total_cpo": { "type": "double" },
+      "unique_impression_users": { "type": "long" },
+      "unique_users_method": { "type": "keyword" },
+      "ctr": { "type": "double" },
+      "conversion_rate": { "type": "double" },
+      "batch_id": { "type": "long" }
+    }
+  }
+}

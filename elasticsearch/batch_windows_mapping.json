@@ -1,0 +1,36 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "1s"
+  },
+  "mappings": {
+    "_meta": {
+      "description": "Stores historical 5-minute window metrics for batch and streaming comparison."
+    },
+    "dynamic": "strict",
+    "properties": {
+      "dataset_id": { "type": "keyword" },
+      "source": { "type": "keyword" },
+      "campaign": { "type": "keyword" },
+      "window_start": {
+        "type": "date",
+        "format": "strict_date_optional_time"
+      },
+      "window_end": {
+        "type": "date",
+        "format": "strict_date_optional_time"
+      },
+      "window_start_seconds": { "type": "long" },
+      "window_end_seconds": { "type": "long" },
+      "impressions": { "type": "long" },
+      "clicks": { "type": "long" },
+      "conversions": { "type": "long" },
+      "unique_impression_users": { "type": "long" },
+      "unique_users_method": { "type": "keyword" },
+      "total_cost": { "type": "double" },
+      "ctr": { "type": "double" },
+      "observed_cvr_proxy": { "type": "double" }
+    }
+  }
+}

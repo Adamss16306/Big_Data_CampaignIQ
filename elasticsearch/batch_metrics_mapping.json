@@ -1,0 +1,32 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "refresh_interval": "1s"
+  },
+  "mappings": {
+    "_meta": {
+      "description": "Stores historical campaign metrics and rankings calculated using Spark SQL."
+    },
+    "dynamic": "strict",
+    "properties": {
+      "dataset_id": { "type": "keyword" },
+      "source": { "type": "keyword" },
+      "campaign": { "type": "keyword" },
+      "impressions": { "type": "long" },
+      "clicks": { "type": "long" },
+      "conversions": { "type": "long" },
+      "unique_impression_users": { "type": "long" },
+      "unique_users_method": { "type": "keyword" },
+      "total_cost": { "type": "double" },
+      "first_event_seconds": { "type": "long" },
+      "last_event_seconds": { "type": "long" },
+      "last_impression_seconds": { "type": "long" },
+      "ctr": { "type": "double" },
+      "observed_cvr_proxy": { "type": "double" },
+      "impression_rank": { "type": "integer" },
+      "ctr_rank": { "type": "integer" },
+      "cvr_rank": { "type": "integer" }
+    }
+  }
+}
