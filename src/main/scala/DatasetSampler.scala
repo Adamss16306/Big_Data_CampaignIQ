@@ -31,10 +31,23 @@ object DatasetSampler {
         .orElse(sys.env.get("CRITEO_DATASET_PATH"))
         .getOrElse("dataset/criteo_attribution_dataset.tsv")
 
-      /* Defining sample settings */
-      val sampleSize = 10000
-      val outputPath = Paths.get("dataset/criteo_sample.tsv")
-      val tempPath = Paths.get("dataset/criteo_sample_temp")
+      /* Defining configurable sample settings */
+      val sampleSize = sys.env
+        .getOrElse("CRITEO_SAMPLE_SIZE", "10000")
+        .toInt
+
+      require(sampleSize > 0, "Sample size must be positive")
+
+      val outputPath = Paths.get(
+        sys.env.getOrElse(
+          "CRITEO_SAMPLE_OUTPUT_PATH",
+          "dataset/criteo_sample.tsv"
+        )
+      )
+
+      val tempPath = outputPath.resolveSibling(
+        outputPath.getFileName.toString + "_temp"
+      )
 
       println(s"Dataset Path: $datasetPath")
       println(s"Requested Sample Size: $sampleSize")
